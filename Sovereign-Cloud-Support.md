@@ -9,4 +9,4 @@ If developer wants to support accounts from sovereign cloud, e.g. German cloud B
 
 2. There will be an `authority` property in the `MSALResult` returned in the above call. It may be different from the authority provided by developer. 
 
-   Developer should use that authority for subsequent silent acquire token call.
+   Developer should use such an `authority` for subsequent silent acquire token call.
