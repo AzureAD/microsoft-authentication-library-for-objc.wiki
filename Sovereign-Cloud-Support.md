@@ -1,0 +1,1 @@
+If developers want to support accounts from sovereign cloud, e.g. German cloud `Blackforest`, Chinese cloud `Mooncake`, etc., the following parameter must be passed via "an "instance_aware
