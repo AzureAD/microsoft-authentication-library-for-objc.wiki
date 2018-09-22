@@ -6,6 +6,9 @@
 - [Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
 - [SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
 
+### Advanced topics
+- [Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
+
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
 
