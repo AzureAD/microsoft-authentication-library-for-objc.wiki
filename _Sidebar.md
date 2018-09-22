@@ -1,12 +1,13 @@
 ### Getting started with MSAL iOS
-[Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
+- [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 
 ### FAQ & Common Issues
-[Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
-[SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
+- [Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
+- [SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
 
 ### Other resources
 - [Code Sample](https://github.com/Azure-Samples/active-directory-ios-swift-native-v2)
+
