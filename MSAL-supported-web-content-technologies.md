@@ -2,7 +2,7 @@
 
 MSAL for iOS supports multiple technologies in displaying web content for login screen.
 
-The list of the supported classes and views are ASWebAuthenticationSession, SFAuthenticationSession, SFSafariViewController, and WKWebView.
+The list of the supported classes and views are [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc), [SFAuthenticationSession](https://developer.apple.com/documentation/safariservices/sfauthenticationsession?language=objc), [SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller?language=objc), and [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview?language=objc).
 
 By default, this library uses system browsers, but you can also select local web browser depending on your requirements (UX, SSO needs, security, etc.)
 
