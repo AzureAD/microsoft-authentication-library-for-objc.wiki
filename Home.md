@@ -4,7 +4,7 @@ If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. L
 
 ## Common Problems
 
-SSL issues
+[SSL issues (-1200 and other NSURLErrorDomain errors)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
 
 Cache not persisted. User needs to sign in every time.
 
