@@ -2,3 +2,10 @@ The wiki is intended to document common patterns, error handling and debugging, 
 
 If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. Looking for more help with the Microsoft Graph API, https://graph.microsoft.io.
 
+## Common Problems
+
+SSL issues
+
+Cache not persisted. User needs to sign in every time.
+
+MSAL keeps returning SSL errors in iOS 9 and later
