@@ -1,1 +1,4 @@
-Welcome to the Microsoft Authentication Library (MSAL) for iOS wiki!
+The wiki is intended to document common patterns, error handling and debugging, functionality (e.g. logging, telemetry), and active bugs.
+
+If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. Looking for more help with the Microsoft Graph API, https://graph.microsoft.io.
+
