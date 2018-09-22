@@ -8,4 +8,4 @@ If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. L
 
 Cache not persisted. User needs to sign in every time.
 
-MSAL keeps returning SSL errors in iOS 9 and later
+[MSAL keeps returning SSL errors in iOS 9 and later](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/MSAL-keeps-returning-SSL-errors-in-iOS-9-and-later)
