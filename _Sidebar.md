@@ -1,5 +1,6 @@
 ### Getting started with MSAL iOS
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
+- [Webview types](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL)
 
 ### FAQ & Common Issues
 - [Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
@@ -10,4 +11,3 @@
 
 ### Other resources
 - [Code Sample](https://github.com/Azure-Samples/active-directory-ios-swift-native-v2)
-
