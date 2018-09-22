@@ -19,18 +19,21 @@ If you'd like to use a different keychain access group, you can pass your custom
 ```
 
 e.g.
-
-`__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId`
-                                                          `keychainGroup:@"com.contoso.msalcredentials"`
-                                                                  `error:&error];`
+```
+__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId
+                                                          keychainGroup:@"com.contoso.msalcredentials"
+                                                                  error:&error];
+```
 
 ## Disable keychain sharing
 
 If you don't want to use any keychain access group and share SSO state between multiple apps, you can disable keychain sharing by passing "nil" as your keychainGroup. 
 
-`__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId`
-                                                          `keychainGroup:nil`
-                                                                  `error:&error];`
+```
+__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId
+                                                          keychainGroup:nil
+                                                                  error:&error];
+```
 
 ## -34018 Failed to set item into keychain errors
 
