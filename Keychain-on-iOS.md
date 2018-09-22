@@ -12,9 +12,9 @@ In order to use the default keychain access group, you need to add the "com.micr
 
 If you'd like to use a different keychain access group, you can pass your custom group when creating MSALPublicClientApplication:
 
-`- (id)initWithClientId:(NSString *)clientId`
-         `keychainGroup:(NSString *)keychainGroup`
-                 `error:(NSError * __autoreleasing *)error;`
+`- (id)initWithClientId:(NSString *)clientId
+          keychainGroup:(NSString *)keychainGroup
+                  error:(NSError * __autoreleasing *)error;`
 
 e.g.
 
