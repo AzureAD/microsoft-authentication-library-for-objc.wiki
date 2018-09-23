@@ -78,6 +78,7 @@ In order to sign user into a specific tenant, configure MSALPublicClientApplicat
 Note: MSAL Objective-C doesn't currently support authorities with tenant names. You should use an authority with GUID tenant ID instead. 
 
 **Use:** `https://login.microsoftonline.com/469fdeb4-d4fd-4fde-991e-308a78e4bea4`
+
 **Don't use:** `https://login.microsoftonline.com/contoso.com`
 
 ```
