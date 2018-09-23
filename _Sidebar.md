@@ -10,6 +10,7 @@
 ### Advanced topics
 - [Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
 - [Sovereign clouds](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users)#sovereign-clouds)
+- [Cloud instance discovery](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Cloud-instance-discovery-(instance-aware-flow))
 - [B2C](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users)#b2c)
 
 ### News
