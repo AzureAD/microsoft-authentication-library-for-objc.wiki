@@ -1,4 +1,4 @@
-Some apps might need to work with multiple cloud instances at the same time depending on the user.
+Some apps might need to work with multiple cloud instances at the same time depending on the account.
 In that case, instance aware flow might be useful.
 
 Instance aware flow allows to perform sovereign cloud discovery in MSAL.
