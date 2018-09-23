@@ -9,6 +9,7 @@
 
 ### Advanced topics
 - [Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
+- [Sovereign clouds](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users)#sovereign-clouds)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
