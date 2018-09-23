@@ -10,7 +10,7 @@ B2C supports different variants of authority URL and MSAL Objective-C currently 
 
 The supported format is `https://<host>/tfp/<tenant>/<policy>`, for example `https://login.microsoftonline.com/tfp/contoso.onmicrosoft.com/B2C_1_SignInPolicy`
 
-Each time when your app needs to request a new policy, the authority URL needs to be changed. To configure B2C authority, create an instance of `MSALB2CAuthority` and pass it to the MSALPublicClientApplication. 
+When your app requests a new policy, the authority URL needs to be changed, because the authority URL is different for each policy. To configure B2C application, create an instance of `MSALB2CAuthority` and pass it to the MSALPublicClientApplication. 
 
 ```
 NSError *b2cError = nil;
