@@ -1,4 +1,4 @@
-MSALPublicClientApplication comes with a default authority URL of `https://login.microsoftonline.com/common`. 
+MSALPublicClientApplication is configured with a default authority URL of `https://login.microsoftonline.com/common`. 
 `https://login.microsoftonline.com/common` is suitable for most AAD scenarios and unless you're implementing advanced scenarios or working with B2C, you don't need to change it. 
 
 ## Scenarios when you need to change default authority
