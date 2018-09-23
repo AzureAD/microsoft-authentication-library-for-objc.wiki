@@ -5,7 +5,7 @@ MSALPublicClientApplication is configured with a default authority URL of `https
 
 ### B2C
 
-To work with B2C, MSAL needs a different authority configuration.
+To work with B2C, MSAL requires a different authority configuration.
 B2C supports different variants of authority URL and MSAL Objective-C currently supports only one of them. 
 
 The supported format is `https://<host>/tfp/<tenant>/<policy>`, for example `https://login.microsoftonline.com/tfp/contoso.onmicrosoft.com/B2C_1_SignInPolicy`
