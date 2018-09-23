@@ -8,7 +8,7 @@ MSAL will use the "com.microsoft.adalcache" access group by default. This is the
 
 In order to use the default keychain access group, you need to add the "com.microsoft.adalcache" keychain group into your app's entitlement. You can do so under Project settings -> Capabilities -> Keychain sharing
 
-Advanced keychain configuration options are described [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS).
+Advanced keychain configuration options and diagnostics are described [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS).
 
 ## SSO between multiple apps
 
