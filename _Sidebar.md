@@ -2,6 +2,7 @@
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 - [Webview types](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL)
 - [Audience configuration](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users))
+- [Token cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL)
 
 ### FAQ & Common Issues
 - [Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
