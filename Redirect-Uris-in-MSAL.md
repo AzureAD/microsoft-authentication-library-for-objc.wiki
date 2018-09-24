@@ -11,11 +11,11 @@ In order for the Microsoft Identity platform to know that it's allowed to share 
 
 However, the Redirect URIs need to be different for each of your iOS apps. This will allow Microsoft Identity service to uniquely identify different apps in case they all share the same Application ID. Each application can have multiple Redirect URIs registered in the onboarding portal. Each app in your suite will have a different redirect URI. An example of how this looks is below:
 
-App1 Redirect URI: x-msauth-mytestiosapp://com.myapp.mytestapp
+App1 Redirect URI: msauthcom.contoso.mytestapp1://auth
 
-App2 Redirect URI: x-msauth-mytestiosapp://com.myapp.mytestapp2
+App2 Redirect URI: msauthcom.contoso.mytestapp2://auth
 
-App3 Redirect URI: x-msauth-mytestiosapp://com.myapp.mytestapp3
+App3 Redirect URI: msauthcom.contoso.mytestapp3://auth
 
 ### Migrating from ADAL to MSAL
 
