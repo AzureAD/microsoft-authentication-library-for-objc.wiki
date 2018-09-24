@@ -4,6 +4,7 @@
 - [Audience configuration](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users))
 - [Token cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL)
 - [Redirect URIs](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-Uris-in-MSAL)
+- [Logging](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Logging)
 
 ### FAQ & Common Issues
 - [Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
