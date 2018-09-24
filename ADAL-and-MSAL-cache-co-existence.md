@@ -88,3 +88,8 @@ If another app has previously signed into MSAL, you can save the `username` from
                             account:(MSALAccount *)account
                     completionBlock:(MSALCompletionBlock)completionBlock;
 ```
+
+### ADAL 2.x-2.6.6
+
+Older ADAL versions didn't natively support MSAL cache format. However, MSAL is still able to read older ADAL cache format to ensure smooth migration from ADAL to MSAL without asking for user credentials again.
+
