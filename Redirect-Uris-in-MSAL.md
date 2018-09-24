@@ -27,15 +27,15 @@ Broker is not yet supported by MSAL, but it will also require a specific Redirec
 
 ## MSAL Redirect URI requirements
 
-### MSAL Redirect URI must be in the form of `<scheme>://host`, where `<scheme>` is a unique string identifying your app.
+#### MSAL Redirect URI must be in the form of `<scheme>://host`, where `<scheme>` is a unique string identifying your app.
 
 You can come up with a unique scheme yourself, or you can reuse your app's Bundle ID, e.g. if your app's Bundle ID is `com.contoso.myapp`, use something like `msauthcom.contoso.myapp://auth`.
 
-### `<scheme>` must be registered in your app's Info.plist under `CFBundleURLTypes -> CFBundleURLSchemes`. 
+#### `<scheme>` must be registered in your app's Info.plist under `CFBundleURLTypes -> CFBundleURLSchemes`. 
 
 MSAL will verify if Redirect URI is registered correctly and return an error if it's not. 
 
-### If the `<scheme>` is `https`, it doesn't need to be registered in Info.plist. However, there're additional configuration steps involved to support https schemes.
+#### If the `<scheme>` is `https`, it doesn't need to be registered in Info.plist. However, there're additional configuration steps involved to support https schemes.
 
 ## Setting custom Redirect URI
 
