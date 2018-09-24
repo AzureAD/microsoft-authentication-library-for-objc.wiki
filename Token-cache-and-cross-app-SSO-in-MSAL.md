@@ -59,7 +59,7 @@ These are nested under the same client ID / application ID and looked up based o
 
 ```
 
-*Note: The format of redirect uris must be compatible with MSAL support format, which is documented in our [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-uris-in-MSAL)*
+*Note: The format of redirect uris must be compatible with MSAL support format, which is documented in our [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-uris-in-MSAL#msal-redirect-uri-requirements)*
 
 #### Create keychain sharing between applications
 Enabling keychain sharing is beyond the scope of this document and covered by Apple in their document [Adding Capabilities](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/AddingCapabilities/AddingCapabilities.html). What is important is that you decide what you want your keychain to be called and add that capability across all your applications.
