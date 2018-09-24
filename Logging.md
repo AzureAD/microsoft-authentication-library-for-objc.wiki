@@ -34,7 +34,7 @@ Example usage:
           NSLog(@"MSAL log: %@", message);
      }
 }
-```objective-c
+```
 
 ##### Example Log Message
 
