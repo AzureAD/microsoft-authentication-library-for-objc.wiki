@@ -2,7 +2,7 @@ MSAL for iOS starting with [0.2.0](https://github.com/AzureAD/microsoft-authenti
 
 Note: if you're looking for guidance of setting up cross-app SSO between apps using MSAL SDK, you can find it [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL#sso-between-multiple-apps). This Wiki gives some additional hints of achieving SSO between ADAL and MSAL.
 
-The specifics of SSO setup will depend on ADAL version that you're using
+The specifics of SSO setup will depend on ADAL version that you're using.
 
 ### ADAL 2.7.x
 
