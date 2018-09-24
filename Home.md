@@ -21,3 +21,5 @@ If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. L
 [Token cache and cross app SSO in MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL)
 
 [Redirect URIs in MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-URIs-in-MSAL)
+
+[Logging](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Logging)
