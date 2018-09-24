@@ -16,6 +16,7 @@
 - [Cloud instance discovery](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Cloud-instance-discovery-(instance-aware-flow))
 - [B2C](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users)#b2c)
 - [Cross-app SSO](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL#sso-between-multiple-apps)
+- [SSO between ADAL and MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/ADAL-and-MSAL-cache-co-existence)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
