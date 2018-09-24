@@ -16,7 +16,7 @@ If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. L
 
 [Supported web content technologies in MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL)
 
-[Authority configuration (B2C, sovereign, guest users)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users))
+[Audience configuration (B2C, sovereign, guest users)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users))
 
 [Token cache and cross app SSO in MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL)
 
