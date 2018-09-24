@@ -44,10 +44,11 @@ When creating `MSALPublicClientApplication` pass your custom Redirect URI in the
 ```
 NSError *error = nil;
 
-MSALPublicClientApplication *myApplication = [[MSALPublicClientApplication alloc] initWithClientId:@"<enter your clientID>"
-                                                                                             authority:nil
-                                                                                           redirectUri:@"msauthcom.contoso.myapp://auth"
-                                                                                                 error:&error];
+MSALPublicClientApplication *myApplication = 
+[[MSALPublicClientApplication alloc] initWithClientId:@"<enter your clientID>"
+                                           authority:nil
+                                         redirectUri:@"msauthcom.contoso.myapp://auth"
+                                               error:&error];
 
 if (!myApplication)
 {
