@@ -23,7 +23,7 @@ When you're migrating from ADAL to MSAL, you might already have a Redirect URI c
 
 ### Supporting broker
 
-Broker is not yet supported by MSAL, but it will also require a specific Redirect URI format. 
+Broker is not yet supported by MSAL, but it will also require a specific Redirect URI format, once supported.
 
 ## MSAL Redirect URI requirements
 
