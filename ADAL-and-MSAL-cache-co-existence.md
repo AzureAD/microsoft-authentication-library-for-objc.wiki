@@ -38,7 +38,7 @@ When you get `MSALAccount` object in the result, it will contain both of those i
 
 #### In ADAL, you can call `acquireTokenSilentWithResource:clientId:redirectUri:userId:completionBlock:`
 
-If another app has previously signed into MSAL, you can note the `username` from `MSALAccount` object and pass it to ADAL. ADAL will be able to find the account information silently. 
+If another app has previously signed into MSAL, you can save the `username` from `MSALAccount` object and pass it to ADAL. ADAL will be able to find the account information silently. 
 
 #### 1. In MSAL, first lookup account by username or homeAccountIdentifier:
 
