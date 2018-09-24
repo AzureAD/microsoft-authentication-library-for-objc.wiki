@@ -8,7 +8,7 @@ The specifics of SSO setup will depend on ADAL version that you're using
 
 ADAL 2.7.x is able to read MSAL cache format. Therefore, you don't need to do anything special for cross-app SSO with that version.
 
-Note: MSAL and ADAL use different account identifiers. ADAL uses UPN as its primary account identifier and MSAL Home Account Identifier, which contains account's object ID and tenant ID. 
+However, MSAL and ADAL use different account identifiers. ADAL uses UPN as its primary account identifier and MSAL Home Account Identifier, which contains account's object ID and tenant ID. 
 
 When you get `MSALAccount` object in the result, it will contain both of those identifiers.
 `username` translates to `userId` in ADAL. Whereas, MSAL supports cache queries by both `username` and `homeAccountIdentifier`.
