@@ -1,4 +1,4 @@
-MSAL for iOS starting with [0.2.0](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases/tag/0.2.0) is able to co-exist and share SSO state with ADAL Objective-C. Therefore, you can migrate your apps to MSAL Objective-C at your own pace, ensuring that your users will still benefit from cross-app SSO.
+MSAL for iOS starting with [0.2.0](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases/tag/0.2.0) is able to co-exist and share SSO state with [ADAL Objective-C](https://github.com/AzureAD/azure-activedirectory-library-for-objc). Therefore, you can migrate your apps to MSAL Objective-C at your own pace, ensuring that your users will still benefit from cross-app SSO.
 
 Note: if you're looking for guidance of setting up cross-app SSO between apps using MSAL SDK, you can find it [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL#sso-between-multiple-apps). This Wiki gives some additional hints of achieving SSO between ADAL and MSAL.
 
