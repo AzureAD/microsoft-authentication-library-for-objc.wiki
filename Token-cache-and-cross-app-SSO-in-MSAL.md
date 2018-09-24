@@ -94,3 +94,8 @@ __auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId
 > 
 
 That's it! The Microsoft Identity SDK will now share credentials across all your applications. The account list will also be shared across application instances. 
+
+## Cross-app SSO between ADAL and MSAL based apps
+
+There're some additional steps you might need to take to achieve cross-app SSO between ADAL and MSAL based apps.
+Those are described in a separate [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/ADAL-and-MSAL-cache-co-existence)
