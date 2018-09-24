@@ -24,6 +24,16 @@ logging:
 typedef void (^MSALLogCallback)(MSALLogLevel level, NSString *message, BOOL containsPII);
 ```
 
+Example usage:
+
+[[MSALLogger sharedLogger] setCallback:^(MSALLogLevel level, NSString *message, BOOL containsPII)
+{
+     if (!containsPII)
+     {
+          NSLog(@"MSAL log: %@", message);
+     }
+}
+
 ##### Example Log Message
 
 The message portion of MSAL iOS are in the format of TID = <thread_id> MSAL <sdk_ver> <OS> <OS_ver> [timestamp - correlation_id] message
