@@ -26,6 +26,7 @@ typedef void (^MSALLogCallback)(MSALLogLevel level, NSString *message, BOOL cont
 
 Example usage:
 
+```objective-c
 [[MSALLogger sharedLogger] setCallback:^(MSALLogLevel level, NSString *message, BOOL containsPII)
 {
      if (!containsPII)
@@ -33,6 +34,7 @@ Example usage:
           NSLog(@"MSAL log: %@", message);
      }
 }
+```objective-c
 
 ##### Example Log Message
 
