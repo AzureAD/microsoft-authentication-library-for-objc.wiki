@@ -26,11 +26,11 @@ In order for the Microsoft Identity platform to know that it's allowed to share 
 
 You may be wondering how you will identify different apps to the Microsoft Identity service if it uses the same Application ID. The answer is with the **Redirect URIs**. Each application can have multiple Redirect URIs registered in the onboarding portal. Each app in your suite will have a different redirect URI. An example of how this looks is below:
 
-App1 Redirect URI: `x-msauth-mytestiosapp://com.myapp.mytestapp`
+App1 Redirect URI: `msauthcom.contoso.mytestapp1://auth`
 
-App2 Redirect URI: `x-msauth-mytestiosapp://com.myapp.mytestapp2`
+App2 Redirect URI: `msauthcom.contoso.mytestapp2://auth`
 
-App3 Redirect URI: `x-msauth-mytestiosapp://com.myapp.mytestapp3`
+App3 Redirect URI: `msauthcom.contoso.mytestapp3://auth`
 
 ....
 
