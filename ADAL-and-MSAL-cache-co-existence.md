@@ -93,3 +93,29 @@ If another app has previously signed into MSAL, you can save the `username` from
 
 Older ADAL versions didn't natively support MSAL cache format. However, MSAL is still able to read older ADAL cache format to ensure smooth migration from ADAL to MSAL without asking for user credentials again.
 
+However, since homeAccountId wasn't available in older ADAL, you should lookup account by `username` instead.
+
+```
+/*!
+ Returns account for for the given username (received from an account object returned in a previous acquireToken call or ADAL)
+
+ @param  username    The displayable value in UserPrincipleName(UPN) format
+ @param  error       The error that occured trying to get the accounts, if any, if you're
+                     not interested in the specific error pass in nil.
+ */
+- (MSALAccount *)accountForUsername:(NSString *)username
+                              error:(NSError * __autoreleasing *)error;
+```
+
+Alternatively, you can just read all accounts, which will also read account information from ADAL:
+
+```
+/*!
+ Returns an array of all accounts visible to this application.
+
+ @param  error      The error that occured trying to retrieve accounts, if any, if you're
+                    not interested in the specific error pass in nil.
+ */
+
+- (NSArray <MSALAccount *> *)allAccounts:(NSError * __autoreleasing *)error;
+```
