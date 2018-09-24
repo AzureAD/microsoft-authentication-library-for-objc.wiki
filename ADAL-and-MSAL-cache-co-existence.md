@@ -40,7 +40,14 @@ When you get `MSALAccount` object in the result, it will contain both of those i
 
 If another app has previously signed into MSAL, you can save the `username` from `MSALAccount` object and pass it to ADAL. ADAL will be able to find the account information silently. 
 
-#### 1. In MSAL, first lookup account by username or homeAccountIdentifier:
+#### ADAL 2.7.x will also return homeAccountId in the ADUserInformation object in the result. The app can save the identifier to use it in MSAL.
+
+```
+/*! Unique AAD account identifier across tenants based on user's home OID/home tenantId. */
+@property (readonly) NSString *homeAccountId;
+```
+
+#### In MSAL, first lookup an account by username or homeAccountIdentifier:
 
 ```
 /*!
@@ -63,7 +70,7 @@ If another app has previously signed into MSAL, you can save the `username` from
                               error:(NSError * __autoreleasing *)error;
 ```
 
-#### 2. Then use the account in the acquireTokenSilent calls.
+#### Then use the account in the acquireTokenSilent calls.
 
 ```
 /*!
