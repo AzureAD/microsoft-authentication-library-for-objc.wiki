@@ -14,7 +14,7 @@ Some of these errors will require additional error handling on the application s
 
 The complete list of all errors can be found at [MSALError.h](https://github.com/AzureAD/microsoft-authentication-library-for-objc/blob/dev/MSAL/src/public/MSALError.h#L120).
 
-### Responses to Errors
+### Handling Errors
 
 In order to handle the errors above, the following sample code demonstrates the best practice in handling these conditions:
 
