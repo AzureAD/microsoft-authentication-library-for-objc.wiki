@@ -33,7 +33,7 @@ Example usage:
      {
           NSLog(@"MSAL log: %@", message);
      }
-}
+}];
 ```
 
 ##### Example Log Message
