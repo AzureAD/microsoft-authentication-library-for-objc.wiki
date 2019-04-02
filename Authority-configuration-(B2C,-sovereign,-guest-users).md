@@ -67,8 +67,6 @@ if (!sovereignApplication)
 
 Note: In addition to changing authorities, you might need to pass a different set of scopes for each sovereign cloud. The specific set of scopes depends on the resource that you're using. For example, you could use "https://graph.microsoft.com/user.read" in worldwide cloud, and "https://graph.microsoft.de/user.read" in German cloud. 
 
-MSAL also supports cloud instance discovery through [instance aware flow](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Sovereign-Cloud-Support). See further details [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Sovereign-Cloud-Support).
-
 ### Signing user into a specific tenant
 
 When authority URL is set to "common", user will be signed into his home tenant. However, some apps want to sign user into a different tenant and some apps only work with a single tenant. 
