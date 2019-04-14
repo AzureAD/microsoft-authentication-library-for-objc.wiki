@@ -54,3 +54,11 @@ This is a built-in scope for every application that refers to the static list of
 In order to use `/.default` scope, append `/.default` string to your resource identifier (e.g. `https://graph.microsoft.com/.default`. Please note that if your resource ends with a slash (`/`), you should still append `/.default` string with a starting slash. This means that the resulting scope will have a double slash in it.
 
 You can read more information about using this scope [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#the-default-scope)
+
+#### Supporting different web view types/browsers
+
+ADAL Objective-C only supported UIWebView for iOS and WebView for macOS. MSAL for iOS supports multiple technologies in displaying web content when requesting an authorization code. By default, MSAL will use [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) on iOS 12+ devices, which is Apple recommended web component for authentication, and provides SSO benefits through cookie sharing. 
+
+However, depending on the desired end user experience and app requirements, developer may choose a different web component. See detailed documentation on supported web view types [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL).
+
+When migrating from ADAL Objective-C to MSAL, WKWebView will provide the most similar end user experience with ADAL's UIWebView on iOS. 
