@@ -114,6 +114,35 @@ More info about MSAL error handling can be found [here](https://github.com/Azure
 
 #### Broker support
 
+MSAL provides support for AAD authentication brokers starting with version 0.3.0. 
+AAD authentication brokers enable support for conditional access scenarios.
+
+Please follow next steps to enable broker for your application:
+1. Register a broker compatible Redirect URI format for the application. Broker compatible Redirect URI format is `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. If you're migrating from ADAL and your application was already broker capable, there's nothing extra you need to do. Your previous Redirect URI is fully compatible with MSAL.
+2. Add your application's redirect URI scheme to your info.plist file. For the default MSAL Redirect URI, it will be in the format of `msauth.<app.bundle.id>`. 
+
+`<key>CFBundleURLSchemes</key>`
+`<array>`
+    `<string>msauth.<app.bundle.id></string>`
+`</array>`
+
+3. Add following schemes to your app's Info.plist under LSApplicationQueriesSchemes:
+
+`<key>LSApplicationQueriesSchemes</key>`
+`<array>`
+     `<string>msauth</string>`
+     `<string>msauthv2</string>`
+`</array>`
+
+4. You will need to add the following to your AppDelegate.m file:
+
+`- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<NSString *,id> *)options`
+`{`
+    `return [MSALPublicClientApplication handleMSALResponse:url sourceApplication:options[UIApplicationOpenURLOptionsSourceApplicationKey]];`
+`}`
+
+More information about AAD authentication brokers and MSAL can be found [here](TODO, add link)
+
 #### B2B (Business to business)
 
 In ADAL Objective-C developer was required to create a separate instance of ADAuthenticationContext for each tenant that the app was requesting tokens for. This is no longer a requirement in MSAL, where developer can create a single instance of MSALPublicClientApplication and use it for any AAD cloud and organization by specifying a different authority for acquireToken and acquireTokenSilent calls. 
