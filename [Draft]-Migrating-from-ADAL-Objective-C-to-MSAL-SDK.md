@@ -116,6 +116,8 @@ More info about MSAL error handling can be found [here](https://github.com/Azure
 
 #### B2B (Business to business)
 
+In ADAL Objective-C developer was required to create a separate instance of ADAuthenticationContext for each tenant that the app was requesting tokens for. This is no longer a requirement in MSAL, where developer can create a single instance of MSALPublicClientApplication and use it for any AAD cloud and organization by specifying a different authority for acquireToken and acquireTokenSilent calls. 
+
 #### Intune MAM SDK
 
 #### Co-existence with ADAL Objective-C in the same app 
