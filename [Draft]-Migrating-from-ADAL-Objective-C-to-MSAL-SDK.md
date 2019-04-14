@@ -77,14 +77,12 @@ Additionally, MSAL also returns account identifier that can be used to request a
 
 When migrating from ADAL Objective-C SDK, application would normally have ADAL's `userId` stored and it doesn't have `homeAccountId` required by MSAL. As a one time migration step, developer can query MSAL account by ADAL's userId through following API:
 
-`- (nullable MSALAccount *)accountForUsername:(nonnull NSString *)username`
-                                       `error:(NSError * _Nullable __autoreleasing * _Nullable)error;`
+`- (nullable MSALAccount *)accountForUsername:(nonnull NSString *)username error:(NSError * _Nullable __autoreleasing * _Nullable)error;`
 
 This API will read both MSAL's and ADAL's cache and find the account by ADAL userId (UPN). 
 If account is found, developer should use the account to perform silent token acquisition. First silent token acquisition will effectively "upgrade" the account and developer will get MSAL compatible account identifier in MSAL result (`homeAccountId`). After that, only `homeAccountId` should be used for following account lookups through following API:
 
-`- (nullable MSALAccount *)accountForHomeAccountId:(nonnull NSString *)homeAccountId_`
-                                            `_error:(NSError * _Nullable __autoreleasing * _Nullable)error;`
+`- (nullable MSALAccount *)accountForHomeAccountId:(nonnull NSString *)homeAccountId error:(NSError * _Nullable __autoreleasing * _Nullable)error;`
 
 Although it's possible to continue using ADAL's userId for all operations in MSAL, since userId is based on UPN, it's subject to multiple limitations that result in bad user experience (e.g. user has to sign in again if UPN changes). Therefore, it's highly advisable for all apps to be using non displayable `homeAccountId` for all operations.
 
@@ -99,22 +97,41 @@ MSAL Objective-C can have SSO through unified cache format with following SDKs:
 
 #### AcquireToken interactively vs AcquireToken silent and AD_PROMPT_AUTO
 
-#### Error handling
+MSAL introduced a few calling pattern changes over ADAL.
 
-#### Intune MAM SDK
-
-#### Co-existence with ADAL in the same app 
-
-#### Migration steps
-
-#### Cache migration
-
-#### AcquireToken interactively vs AcquireToken silent and AD_PROMPT_AUTO
+- Similarly to ADAL, acquireTokenSilent call always results in a silent request that either succeeds or fails
+- Differently from ADAL, acquireToken call always results in an interactive request. Interactive request means that user will be presented with some kind of a UI either through web view or transition to broker. Depending on SSO state inside webview/broker, user might or might be not prompted to enter credentials. 
+- In ADAL acquireToken with AD_PROMPT_AUTO would first attempt to perform silent token acquisition, and only show UI if silent request failed. In MSAL, this logic can be achieved by first calling acquireTokenSilent and only calling acquireToken if silent acquisition fails. This allows developers to customize user experience before starting interactive token acquisition.  
 
 #### Error handling
 
+MSAL is attempting to provide better clarity over errors that can be handled in runtime and errors that should result in a generic error message for the end user. There's a very limited number of errors that developer is expected to handle:
+
+* MSALErrorInteractionRequired: The user must perform an interactive request. This can be caused by a multitude of reasons including expired auth session or additional auth requirements.
+* MSALErrorServerDeclinedScopes: The request was not fully completed and some scopes were not granted access to. This can be caused by a user declining consent on certain scopes.
+
+More info about MSAL error handling can be found [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Error-Handling)
+
+#### Broker support
+
+#### B2B (Business to business)
+
 #### Intune MAM SDK
 
-#### Co-existence with ADAL in the same app 
+#### Co-existence with ADAL Objective-C in the same app 
 
-#### Migration steps
+#### Practical migration steps
+
+##### App registration and migration to MSAL
+
+##### Add MSAL to your app either using Carthage, CocoaPods or Git submodule
+
+##### Update your app's Info.plist file
+
+##### Update your AppDelegate code
+
+##### Create MSALPublicClientApplication and switch to its acquireToken and acquireTokeSilent calls
+
+##### Switch from resources to scopes
+
+##### Switch to MSAL account management APIs
