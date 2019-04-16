@@ -173,7 +173,7 @@ However, if you're just testing and migrating your users from ADAL Objective-C t
 ##### App registration and migration to MSAL
 
 No changes are required to your existing AAD application to switch to MSAL. 
-However, if your ADAL based application didn't support brokered authentication, you'll need to register new Redirect URI for the application to switch to MSAL.
+However, if your ADAL based application didn't support brokered authentication, you'll need to register a new Redirect URI for the application to switch to MSAL.
 
 The Redirect URI should be in the following format: `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. The Redirect URI needs to be specified in the [Azure Portal - TODO: add link to the new experience](https://portal.azure.com/#home)
 
