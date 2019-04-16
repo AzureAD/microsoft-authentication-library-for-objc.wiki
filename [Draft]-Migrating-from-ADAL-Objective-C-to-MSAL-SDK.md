@@ -207,7 +207,7 @@ Add following schemes to your app's Info.plist under LSApplicationQueriesSchemes
 </array>
 ```
 
-(For broker compatible ADAL based clients only add msauthv2).
+(If you already have msauth declared, only add msauthv2).
 
 ##### Update your AppDelegate code
 
