@@ -155,7 +155,7 @@ In ADAL Objective-C developer was required to create a separate instance of ADAu
 
 #### Intune MAM SDK
 
-If you're using [Intune MAM SDK](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) in your app, you'll need to update to the [TODO] version of Intune MAM SDK in order to support MSAL.
+If you're using [Intune MAM SDK](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) in your app, you'll need to update to the [TODO - add version](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) version of Intune MAM SDK in order to support MSAL.
 
 #### Co-existence with ADAL Objective-C in the same app 
 
@@ -166,20 +166,107 @@ However, Objective-C doesn't have support for namespaces, so if you try to have 
 If both SDKs are using same version of the conflicting class, your app will likely just get a warning, but still work. However, if it's a different version, your app might experience unexpected crashes that are difficult to catch. 
 
 Due to those reasons, we don't support running ADAL and MSAL in the same production application.
-However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that supports coexistence with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version long term. 
+However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10 - TODO create release](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that supports coexistence with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version long term. 
 
 #### Practical migration steps
 
 ##### App registration and migration to MSAL
 
+No changes are required to your existing AAD application to switch to MSAL. 
+However, if your ADAL based application didn't support brokered authentication, you'll need to register new Redirect URI for the application to switch to MSAL.
+
+The Redirect URI should be in the following format: `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. The Redirect URI needs to be specified in the [Azure Portal - TODO: add link to the new experience](https://portal.azure.com/#home)
+
+Additionally, to support cert-based authentication a second Redirect URI needs to be registered in your application and the Azure portal in the following format `msauth://code/<broker-redirect-uri-in-url-encoded-form>`
+ex: msauth://code/msauth.com.microsoft.mybundleId%3A%2F%2Fauth
+
+If you wish to add support for incremental consent, you can check a list of the APIs and permissions that your app is configured to request access to in your app registration under "API permissions" tab.
+
 ##### Add MSAL to your app either using Carthage, CocoaPods or Git submodule
+
+You can add MSAL SDK to your app using your preferred package management tool. See [detailed instructions here](https://github.com/AzureAD/microsoft-authentication-library-for-objc#installation). 
 
 ##### Update your app's Info.plist file
 
+Add your application's redirect URI scheme to your info.plist file if it's not already there (for ADAL broker compatible apps it should be already done, so skip this step). For the default MSAL Redirect URI, it will be in the format of `msauth.<app.bundle.id>`. 
+
+```
+<key>CFBundleURLSchemes</key>
+<array>
+    <string>msauth.<app.bundle.id></string>
+</array>
+```
+
+Add following schemes to your app's Info.plist under LSApplicationQueriesSchemes:
+
+```
+<key>LSApplicationQueriesSchemes</key>
+<array>
+     <string>msauth</string>
+     <string>msauthv2</string>
+</array>
+```
+
+(For broker compatible ADAL based clients only add msauthv2).
+
 ##### Update your AppDelegate code
+
+You will need to add the following to your AppDelegate.m file:
+
+```
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<NSString *,id> *)options`
+{
+    return [MSALPublicClientApplication handleMSALResponse:url sourceApplication:options[UIApplicationOpenURLOptionsSourceApplicationKey]];
+}
+```
+This will allow MSAL handle responses from broker and web component.
+Note that this wasn't necessary in ADAL since it "swizzled" app delegate methods automatically. However, we wanted to avoid doing that error prone operation in MSAL and give application more control.
 
 ##### Create MSALPublicClientApplication and switch to its acquireToken and acquireTokeSilent calls
 
-##### Switch from resources to scopes
+You can create MSALPublicClientApplication using following code:
 
-##### Switch to MSAL account management APIs
+```
+    NSError *error = nil;
+    MSALPublicClientApplication *application =
+    [[MSALPublicClientApplication alloc] initWithClientId:@"<your-client-id-here>"
+                                                    error:&error];
+```
+
+After that, call account management API to see if there're any accounts in cache:
+
+```
+NSError *error = nil;
+MSALAccount *account = [application accountForHomeAccountId:accountIdentifier error:&error];
+```
+
+or read all of the accounts:
+```
+NSError *error = nil;
+NSArray<MSALAccount *> *accounts = [application allAccounts:&error];
+```
+
+If account is found, call MSAL acquireTokenSilent API:
+
+```
+[application acquireTokenSilentForScopes:@[@"resource/.default"]
+                                     account:account
+                             completionBlock:^(MSALResult *result, NSError *error)
+    {
+        if (!error)
+        {
+            NSString *accessToken = result.accessToken;
+            // Use your token
+        }
+        else
+        {
+            // Check the error
+            if ([error.domain isEqual:MSALErrorDomain] && error.code == MSALErrorInteractionRequired)
+            {
+                // Interactive auth will be required
+            }
+            
+            // Other errors may require trying again later, or reporting authentication problems to the user
+        }
+    }];
+```
