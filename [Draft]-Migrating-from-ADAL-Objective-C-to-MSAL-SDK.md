@@ -155,7 +155,18 @@ In ADAL Objective-C developer was required to create a separate instance of ADAu
 
 #### Intune MAM SDK
 
+If you're using [Intune MAM SDK](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) in your app, you'll need to update to the [TODO] version of Intune MAM SDK in order to support MSAL.
+
 #### Co-existence with ADAL Objective-C in the same app 
+
+ADAL Objective-C starting with version 2.7.0 cannot coexist with MSAL in the same application.
+The reason for it is that both ADAL and MSAL use same common functionality and share a lot of code. 
+However, Objective-C doesn't have support for namespaces, so if you try to have both ADAL and MSAL frameworks in your application, if there're two instances of the same class, there's no guarantee which one will get picked. 
+
+If both SDKs are using same version of the conflicting class, your app will likely just get a warning, but still work. However, if it's a different version, your app might experience unexpected crashes that are difficult to catch. 
+
+Due to those reasons, we don't support running ADAL and MSAL in the same production application.
+However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that supports coexistence with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version long term. 
 
 #### Practical migration steps
 
