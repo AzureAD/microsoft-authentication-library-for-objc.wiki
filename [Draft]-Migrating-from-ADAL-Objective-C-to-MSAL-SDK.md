@@ -166,7 +166,7 @@ However, Objective-C doesn't have support for namespaces, so if you try to have 
 If both SDKs are using same version of the conflicting class, your app will likely just get a warning, but still work. However, if it's a different version, your app might experience unexpected crashes that are difficult to catch. 
 
 Due to those reasons, we don't support running ADAL and MSAL in the same production application.
-However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10 - TODO create release](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that supports coexistence with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version long term. 
+However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10 - TODO create release](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that works with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version co-existing with ADAL long term, as that's not something we officially support.
 
 #### Practical migration steps
 
