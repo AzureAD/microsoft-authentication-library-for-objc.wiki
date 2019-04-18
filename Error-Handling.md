@@ -12,7 +12,9 @@ Some of these errors will require additional error handling on the application s
 - **MSALErrorInteractionRequired**: The user must perform an interactive request. This can be caused by a multitude of reasons including expired auth session or additional auth requirements.
 - **MSALErrorServerDeclinedScopes**: The request was not fully completed and some scopes were not granted access to. This can be caused by a user declining consent on certain scopes. 
 
-The complete list of all errors can be found at [MSALError.h](https://github.com/AzureAD/microsoft-authentication-library-for-objc/blob/dev/MSAL/src/public/MSALError.h#L120).
+The complete list of all errors can be found in [MSALError enum](https://github.com/AzureAD/microsoft-authentication-library-for-objc/blob/dev/MSAL/src/public/MSALError.h#L128).
+
+**Note:** `MSALInternalError` enum exists only for the reference, you should not try to handle these errors in runtime.
 
 ### Handling Errors
 
