@@ -79,6 +79,13 @@ In order to handle the errors above, the following sample code demonstrates the 
                 // The user cancelled the web auth session. You may want to ask the user to try again.
                 // Handling of this error is optional.
             }
+
+            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorInternal)
+            {
+                // Log the error, then inspect the MSALInternalErrorCodeKey in the userInfo dictionary.
+                // More detailed information about the specific error under MSALInternalErrorCodeKey can be found in MSALInternalError enum.
+                NSLog(@"Failed with error %@", error);
+            }
             
             // Handle no internet connection.
             if ([error.domain isEqualToString:NSURLErrorDomain] && error.code == NSURLErrorNotConnectedToInternet)
