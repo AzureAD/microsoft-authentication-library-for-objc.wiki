@@ -18,10 +18,8 @@ The complete list of all errors can be found at [MSALError.h](https://github.com
 
 In order to handle the errors above, the following sample code demonstrates the best practice in handling these conditions:
 
-    MSALAccount *account = ...;
-    NSArray<NSString *> *scopes = ...;
-    MSALPublicClientApplication *application = ...;
- 
+    MSALInteractiveTokenParameters *interactiveParameters = ...;
+    MSALSilentTokenParameters *silentParameters = ...;
     
     MSALCompletionBlock completionBlock;
     __block __weak MSALCompletionBlock weakCompletionBlock;
@@ -38,9 +36,8 @@ In order to handle the errors above, the following sample code demonstrates the 
             if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorInteractionRequired)
             {
                 // Interactive auth will be required
-                [application acquireTokenForScopes:scopes
-                                           account:account
-                                   completionBlock:weakCompletionBlock];
+                [application acquireTokenWithParameters:interactiveParameters
+                                        completionBlock:weakCompletionBlock];
             }
             
             if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorServerDeclinedScopes)
@@ -54,15 +51,33 @@ In order to handle the errors above, the following sample code demonstrates the 
                 
                 if (grantedScopes.count > 0)
                 {
-                    [application acquireTokenSilentForScopes:grantedScopes
-                                                     account:account
-                                             completionBlock:weakCompletionBlock];
+                    silentParameters.scopes = grantedScopes;
+                    [application acquireTokenSilentWithParameters:silentParameters
+                                                  completionBlock:weakCompletionBlock];
                 }
                 else
                 {
                     // All scopes were declined.
                     NSLog(@"Failed with error %@", error);
                 }
+            }
+            
+            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorWorkplaceJoinRequired)
+            {
+                // You may want to ask the user to work place join the device (open Authenticator app -> Settings -> Device Registration).
+                // Handling of this error is optional.
+            }
+            
+            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorServerProtectionPoliciesRequired)
+            {
+                // Integrate the Intune SDK and call the remediateComplianceForIdentity:silent: API.
+                // Handle this error only if you integrated Intune SDK, see more info here: https://aka.ms/intuneMAMSDK
+            }
+            
+            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorUserCanceled)
+            {
+                // The user cancelled the web auth session. You may want to ask the user to try again.
+                // Handling of this error is optional.
             }
             
             // Handle no internet connection.
@@ -77,11 +92,9 @@ In order to handle the errors above, the following sample code demonstrates the 
     };
     
     // Acquire token silently
-    [application acquireTokenSilentForScopes:scopes
-                                     account:account
-                             completionBlock:completionBlock];
+    [application acquireTokenSilentWithParameters:silentParameters
+                                  completionBlock:completionBlock];
     
     // or acquire it interactively.
-    [application acquireTokenForScopes:scopes
-                               account:account
-                       completionBlock:completionBlock];
+    [application acquireTokenWithParameters:interactiveParameters
+                            completionBlock:completionBlock];
