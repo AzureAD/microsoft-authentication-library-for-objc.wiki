@@ -32,72 +32,104 @@ In order to handle the errors above, the following sample code demonstrates the 
         {
             // Use result.accessToken
             NSLog(@"accessToken: %@", result.accessToken);
+            return;
         }
-        else
+        
+        if ([error.domain isEqualToString:MSALErrorDomain])
         {
-            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorInteractionRequired)
+            switch (error.code)
             {
-                // Interactive auth will be required
-                [application acquireTokenWithParameters:interactiveParameters
-                                        completionBlock:weakCompletionBlock];
-            }
-            
-            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorServerDeclinedScopes)
-            {
-                // Acquire token silently with available scopes.
-                NSArray *grantedScopes = error.userInfo[MSALGrantedScopesKey];
-                NSArray *declinedScopes = error.userInfo[MSALDeclinedScopesKey];
-                
-                NSLog(@"The following scopes were declined: %@", declinedScopes);
-                NSLog(@"Trying to acquire a token with granted scopes: %@", grantedScopes);
-                
-                if (grantedScopes.count > 0)
+                case MSALErrorInteractionRequired:
                 {
-                    silentParameters.scopes = grantedScopes;
-                    [application acquireTokenSilentWithParameters:silentParameters
-                                                  completionBlock:weakCompletionBlock];
+                    // Interactive auth will be required
+                    [application acquireTokenWithParameters:interactiveParameters
+                                            completionBlock:weakCompletionBlock];
+                    
+                    break;
                 }
-                else
-                {
-                    // All scopes were declined.
-                    NSLog(@"Failed with error %@", error);
-                }
-            }
-            
-            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorWorkplaceJoinRequired)
-            {
-                // You may want to ask the user to work place join the device (open Authenticator app -> Settings -> Device Registration).
-                // Handling of this error is optional.
-            }
-            
-            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorServerProtectionPoliciesRequired)
-            {
-                // Integrate the Intune SDK and call the remediateComplianceForIdentity:silent: API.
-                // Handle this error only if you integrated Intune SDK, see more info here: https://aka.ms/intuneMAMSDK
-            }
-            
-            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorUserCanceled)
-            {
-                // The user cancelled the web auth session. You may want to ask the user to try again.
-                // Handling of this error is optional.
-            }
 
-            if ([error.domain isEqualToString:MSALErrorDomain] && error.code == MSALErrorInternal)
-            {
-                // Log the error, then inspect the MSALInternalErrorCodeKey in the userInfo dictionary.
-                // More detailed information about the specific error under MSALInternalErrorCodeKey can be found in MSALInternalError enum.
-                NSLog(@"Failed with error %@", error);
+                case MSALErrorServerDeclinedScopes:
+                {
+                    // Acquire token silently with available scopes.
+                    NSArray *grantedScopes = error.userInfo[MSALGrantedScopesKey];
+                    NSArray *declinedScopes = error.userInfo[MSALDeclinedScopesKey];
+                    
+                    NSLog(@"The following scopes were declined: %@", declinedScopes);
+                    NSLog(@"Trying to acquire a token with granted scopes: %@", grantedScopes);
+                    
+                    if (grantedScopes.count > 0)
+                    {
+                        silentParameters.scopes = grantedScopes;
+                        [application acquireTokenSilentWithParameters:silentParameters
+                                                      completionBlock:weakCompletionBlock];
+                    }
+                    else
+                    {
+                        // All scopes were declined.
+                        NSLog(@"Failed with error %@", error);
+                    }
+                    
+                    break;
+                }
+                    
+                case MSALErrorWorkplaceJoinRequired:
+                {
+                    // You may want to ask the user to work place join the device
+                    // (open Authenticator app -> Settings -> Device Registration).
+                    // Handling of this error is optional.
+    
+                    break;
+                }
+                    
+                case MSALErrorServerProtectionPoliciesRequired:
+                {
+                    // Integrate the Intune SDK and call the
+                    // remediateComplianceForIdentity:silent: API.
+                    // Handle this error only if you integrated Intune SDK.
+                    // See more info here: https://aka.ms/intuneMAMSDK
+                    
+                    break;
+                }
+                    
+                case MSALErrorUserCanceled:
+                {
+                    // The user cancelled the web auth session.
+                    // You may want to ask the user to try again.
+                    // Handling of this error is optional.
+                    
+                    break;
+                }
+                    
+                case MSALErrorInternal:
+                {
+                    // Log the error, then inspect the MSALInternalErrorCodeKey
+                    // in the userInfo dictionary.
+                    // More detailed information about the specific error
+                    // under MSALInternalErrorCodeKey can be found in MSALInternalError enum.
+                    NSLog(@"Failed with error %@", error);
+                    
+                    break;
+                }
+                    
+                default:
+                    NSLog(@"Failed with unknown MSAL error %@", error);
+
+                    break;
             }
             
-            // Handle no internet connection.
-            if ([error.domain isEqualToString:NSURLErrorDomain] && error.code == NSURLErrorNotConnectedToInternet)
-            {
-                NSLog(@"No internet connection.");
-            }
-            
-            // Other errors may require trying again later, or reporting authentication problems to the user.
-            NSLog(@"Failed with error %@", error);
+            return;
         }
+        
+        // Handle no internet connection.
+        if ([error.domain isEqualToString:NSURLErrorDomain] && error.code == NSURLErrorNotConnectedToInternet)
+        {
+            NSLog(@"No internet connection.");
+            return;
+        }
+        
+        // Other errors may require trying again later,
+        // or reporting authentication problems to the user.
+        NSLog(@"Failed with error %@", error);
     };
     
     // Acquire token silently
