@@ -1,7 +1,9 @@
 MSAL requires application to have its Redirect URI in a specific format.
 MSAL also provides a default Redirect URI, in the format of **msauth.[Your_Bundle_Id]://auth**. 
 
-The default Redirect URI format will work for most of the applications and satisfy all required scenarios, including brokered authentication and system web view.  However, depending on your app needs you might need to change it for more advanced scenarios.
+The default Redirect URI format will work for most of the applications and satisfy all required scenarios, including brokered authentication and system web view. Therefore, it is recommended to use the default format whenever possible.
+
+However, depending on your app needs you might need to change it for more advanced scenarios.
 
 ## Scenarios where you need a different Redirect URI
 
