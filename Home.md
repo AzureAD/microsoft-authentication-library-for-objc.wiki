@@ -2,7 +2,7 @@ The wiki is intended to document common patterns, error handling and debugging, 
 
 If you're looking for more help with Azure AD, checkout https://aka.ms/aaddev. Looking for more help with the Microsoft Graph API, https://graph.microsoft.io.
 
-This wiki will be evolving over time. If there's an error you'd like to know more about or need a recommendation on, please create a [Github issue](https://github.com/AzureAD/microsoft-authentication-library-for-objc/issues) with the error and question!
+This wiki will be evolving over time. If you have a question about MSAL SDK, found an error in the documentation or need a recommendation on, please create a [Github issue](https://github.com/AzureAD/microsoft-authentication-library-for-objc/issues) with the error and question!
 
 ## Getting started
 
