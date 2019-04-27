@@ -1,7 +1,7 @@
 MSAL requires application to have its Redirect URI in a specific format.
 MSAL also provides a default Redirect URI, in the format of **msauth.[Your_Bundle_Id]://auth**. 
 
-The default Redirect URI will work for all scenarios, including brokered authentication and system web view.  However, depending on your app needs you might need to change it for more advanced scenarios.
+The default Redirect URI format will work for most of the applications and satisfy all required scenarios, including brokered authentication and system web view.  However, depending on your app needs you might need to change it for more advanced scenarios.
 
 ## Scenarios where you need a different Redirect URI
 
@@ -19,13 +19,15 @@ App3 Redirect URI: msauth.com.contoso.mytestapp3://auth
 
 ### Migrating from ADAL to MSAL
 
-When you're migrating from ADAL to MSAL, you might already have a Redirect URI configured for your app. You can continue using the same Redirect URI as long as your ADAL app was configured to support brokered scenarios and your Redirect URI satisfies MSAL Redirect URI requirements.
+When you're migrating from ADAL to MSAL, you might already have a Redirect URI configured for your app. You can continue using the same Redirect URI as long as your ADAL app was configured to support brokered scenarios and your Redirect URI satisfies MSAL Redirect URI format requirements.
 
-## MSAL Redirect URI requirements
+## MSAL Redirect URI format requirements
 
-#### MSAL Redirect URI must be in the form of `<scheme>://host`, where `<scheme>` is a unique string identifying your app.
+#### MSAL Redirect URI must be in the form of `<scheme>://host`, where `<scheme>` is a unique string identifying your app and is mostly based on the Bundle Identifier of your application to guarantee its uniqueness. 
 
-You can come up with a unique scheme yourself, or you can reuse your app's Bundle ID, e.g. if your app's Bundle ID is `com.contoso.myapp`, use something like `msauth.com.contoso.myapp://auth`.
+For example, if your app's Bundle ID is `com.contoso.myapp`, use something like `msauth.com.contoso.myapp://auth`.
+
+If you're migrating from ADAL, your Redirect URI will likely be in the following format: `<scheme>://[Your_Bundle_Id]`, where scheme is something unique. This format will continue working for MSAL. 
 
 #### `<scheme>` must be registered in your app's Info.plist under `CFBundleURLTypes -> CFBundleURLSchemes`. 
 
