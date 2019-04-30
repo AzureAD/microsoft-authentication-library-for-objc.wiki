@@ -1,4 +1,4 @@
-Token caching is an essential functionality of MSAL SDK. When MSAL signs user in or refreshes the token, it will try to write cached tokens into iOS keychain. App needs to configure its entitlements correctly, so that MSAL can write cached tokens to iOS keychain. 
+Token caching is an essential functionality of MSAL SDK. When MSAL signs user in or refreshes the token, it will try to write tokens into iOS keychain. App needs to configure its entitlements correctly, so that MSAL can write cached tokens to iOS keychain. 
 
 You can learn more about keychain access groups in [Apple documentation](https://developer.apple.com/documentation/security/keychain_services/keychain_items/sharing_access_to_keychain_items_among_a_collection_of_apps?language=objc)
 
@@ -10,29 +10,32 @@ In order to use the default keychain access group, you need to add the "com.micr
 
 ## Custom keychain access group
 
-If you'd like to use a different keychain access group, you can pass your custom group when creating MSALPublicClientApplication:
+If you'd like to use a different keychain access group, you can pass your custom group when creating MSALPublicClientApplicationConfig before creating MSALPublicClientApplication:
 
 ```
-- (id)initWithClientId:(NSString *)clientId
-         keychainGroup:(NSString *)keychainGroup
-                 error:(NSError * __autoreleasing *)error;
+MSALPublicClientApplicationConfig.cacheConfig.keychainSharingGroup
 ```
 
 e.g.
 ```
-__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId
-                                                          keychainGroup:@"com.contoso.msalcredentials"
-                                                                  error:&error];
+    MSALAuthority *authority;
+    MSALPublicClientApplicationConfig *config = [[MSALPublicClientApplicationConfig alloc] initWithClientId:@"your-client-id"
+                                                                                                redirectUri:@"your-redirect-uri"
+                                                                                                  authority:authority];
+    
+    config.cacheConfig.keychainSharingGroup = @"custom-group";
 ```
 
 ## Disable keychain sharing
 
-If you don't want to use any keychain access group and share SSO state between multiple apps, you can disable keychain sharing by passing "nil" as your keychainGroup. 
+If you don't want to use any keychain access group and share SSO state between multiple apps, you can disable keychain sharing by passing the application bundle ID as your keychainGroup. 
 
 ```
-__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId
-                                                          keychainGroup:nil
-                                                                  error:&error];
+    MSALPublicClientApplicationConfig *b2cApplicationConfig = [[MSALPublicClientApplicationConfig alloc]
+                                                                   initWithClientId:@"your-client-id"
+                                                                   redirectUri:@"your-redirect-uri"
+                                                                   authority:authority];
+    config.cacheConfig.keychainSharingGroup = [[NSBundle mainBundle] bundleIdentifier];
 ```
 
 ## -34018 Failed to set item into keychain errors
