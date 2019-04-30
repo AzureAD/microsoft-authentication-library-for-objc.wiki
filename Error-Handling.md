@@ -12,7 +12,7 @@ During a token acquisition, silent or interactive, apps may encounter errors gen
 
 The following two errors are recommended to be handled on the client side:
 - **MSALErrorInteractionRequired**: The user must perform an interactive request. This can be caused by a many different reasons including expired auth session or additional auth requirements.
-- **MSALErrorServerDeclinedScopes**: Some or scopes were declined. Developer should decide whether to continue on with the granted scopes only or stop the sign-in process.
+- **MSALErrorServerDeclinedScopes**: Some or all scopes were declined. Developer should decide whether to continue on with the granted scopes only or stop the sign-in process.
 
 The complete list of all errors can be found in [MSALError enum](https://github.com/AzureAD/microsoft-authentication-library-for-objc/blob/dev/MSAL/src/public/MSALError.h#L128).
 
