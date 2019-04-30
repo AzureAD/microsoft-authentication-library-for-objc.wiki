@@ -41,13 +41,13 @@ MSAL will verify if Redirect URI is registered correctly and return an error if 
 
 Set redirectUri parameter for MSALPublicClientApplicationConfig and use it for MSALPublicClientApplication initialization. If the Redirect URI is invalid, initializer will return nil and fill in the error with additional information. 
 
-```
-      MSALPublicClientApplicationConfig *config =
+```obj-c
+MSALPublicClientApplicationConfig *config =
         [[MSALPublicClientApplicationConfig alloc] initWithClientId:@"your-client-id"
                                                         redirectUri:@"your-redirect-uri"
                                                           authority:authority];
-    NSError *redirectURIError;
-    MSALPublicClientApplication *application =
+NSError *redirectURIError;
+MSALPublicClientApplication *application =
         [[MSALPublicClientApplication alloc] initWithConfiguration:config error:&redirectURIError];
 
 ```
