@@ -21,7 +21,7 @@ The complete list of all errors can be found in [MSALError enum](https://github.
 ### Handling Errors
 
 In order to handle the errors above, the following sample code demonstrates the best practice in handling these conditions:
-```
+```Obj-c
     MSALInteractiveTokenParameters *interactiveParameters = ...;
     MSALSilentTokenParameters *silentParameters = ...;
     
