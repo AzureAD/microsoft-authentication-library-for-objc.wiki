@@ -1,9 +1,41 @@
-
 ## Installation
+ 
+### Using CocoaPods
+
+#### Installing CocoaPods
+[CocoaPods](https://cocoapods.org) is a dependency manager for Swift and Objective-C Cocoa projects.
+It can be installed as a ruby gem, by using the following command.
+```
+$ sudo gem install cocoapods
+```
+> Depending on your Ruby setup, `sudo` may or may not be needed.
+
+#### Include MSAL in Podfile
+Create a new `Podfile` or add to the existing podfile, include `pod 'MSAL'` under `target. 
+
+An example Podfile:
+```
+target "your-target-here" do
+    pod 'MSAL'
+end
+```
+
+Note: if you're checking out a particular branch or tag of MSAL, you will need to add the :submodules => true flag to your podfile, so that CocoaPods finds MSAL dependencies
+
+```
+pod 'MSAL', :git => 'https://github.com/AzureAD/microsoft-authentication-library-for-objc', :branch => 'master', :submodules => true
+```
+
+You then you can run either `pod install` (if it's a new PodFile) or `pod update` (if it's an existing PodFile) to get the latest version of MSAL. 
+
+Subsequent calls to `pod update` will update to the latest released version of MSAL as well.
+
+See [CocoaPods](https://guides.cocoapods.org/using/the-podfile.html) for more information on setting up a PodFile
 
 ### Using Carthage
 
-We use [Carthage](https://github.com/Carthage/Carthage) for package management during the preview period of MSAL. This package manager integrates nicely with XCode while maintaining our ability to make changes to the library. The sample is set up to use Carthage.
+[Carthage](https://github.com/Carthage/Carthage) is another popular dependency manager MSAL supports. 
+The following is a sample using Carthage.
 
 ##### If you're building for iOS, tvOS, or watchOS
 
@@ -38,6 +70,15 @@ With the debug information copied into the built products directory, Xcode will 
 
 When archiving your application for submission to the App Store or TestFlight, Xcode will also copy these files into the dSYMs subdirectory of your application’s `.xcarchive` bundle.
 
+### Manually
+
+1. Check out the repository using the following command.
+```
+git clone https://github.com/AzureAD/microsoft-authentication-library-for-objc.git --recursive
+```
+
+2. In your project, drag and add `microsoft-authentication-library-for-objc/MSAL/MSAL.xcodeproj`
+3. In your project settings, for the target application, select `Build Phases` and add MSAL in `Target Dependencies`.
 
 ### Using Git Submodule
 
@@ -52,20 +93,3 @@ If your project is managed in a git repository you can include MSAL as a git sub
 * `git commit -m "Use MSAL git submodule at <latest_release_tag>"`
 * `git push`
 
-### Using CocoaPods
-
-You can use CocoaPods to remain up to date with MSAL with our latest major version 0.2. Include the following line in your podfile:
-
-```
-pod 'MSAL', '~> 0.2'
-```
-
-Note: if you're checking out a particular branch or tag of MSAL, you will need to add the :submodules => true flag to your podfile, so that CocoaPods finds MSAL dependencies
-
-```
-pod 'MSAL', :git => 'https://github.com/AzureAD/microsoft-authentication-library-for-objc', :branch => 'master', :submodules => true
-```
-
-You then you can run either `pod install` (if it's a new PodFile) or `pod update` (if it's an existing PodFile) to get the latest version of ADAL. Subsequent calls to `pod update` will update to the latest released version of MSAL as well.
-
-See [CocoaPods](https://cocoapods.org) for more information on setting up a PodFile
