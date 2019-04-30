@@ -27,7 +27,7 @@ typedef void (^MSALLogCallback)(MSALLogLevel level, NSString *message, BOOL cont
 Example usage:
 
 ```objective-c
-[[MSALLogger sharedLogger] setCallback:^(MSALLogLevel level, NSString *message, BOOL containsPII)
+[MSALGlobalConfig.loggerConfig setLogCallback:^(MSALLogLevel level, NSString *message, BOOL containsPII)
 {
      if (!containsPII)
      {
@@ -55,10 +55,10 @@ By default, MSAL does not capture or log any PII or OII. The library allows app 
 // By default, the `MSALLogger` does not capture any PII or OII
 
 // PII or OII will be logged
-[[MSALLogger sharedLogger] setPiiLoggingEnabled:YES];
+MSALGlobalConfig.loggerConfig.piiEnabled = YES;
 
 // PII or OII will NOT be logged
-[[MSALLogger sharedLogger] setPiiLoggingEnabled:NO];
+MSALGlobalConfig.loggerConfig.piiEnabled = NO;
 ```
 
 ##### Logging Levels
@@ -72,5 +72,5 @@ By default, MSAL does not capture or log any PII or OII. The library allows app 
 To set the logging level in your application call
 
 ```Objective-C
-[[MSALLogger sharedLogger] setLevel:MSALLogLevelVerbose];
+MSALGlobalConfig.loggerConfig.logLevel = MSALLogLevelVerbose;
  ```
