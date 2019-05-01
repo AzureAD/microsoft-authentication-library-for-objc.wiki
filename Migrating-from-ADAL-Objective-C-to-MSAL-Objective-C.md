@@ -9,7 +9,7 @@ Microsoft Identity platform has a few key differences with Azure Active Director
 #### Who can sign in?
 
 * ADAL supports only work and school accounts
-* MSAL supports work and school accounts, as well as personal Microsoft accounts (MSA) such as hotmail.com, outlook.com, and msn.com for Microsoft identity platform endpoint. 
+* MSAL supports work and school accounts, as well as personal Microsoft accounts (MSA) such as hotmail.com, outlook.com, and msn.com for Microsoft identity platform endpoint. MSAL also supports [Azure Active Directory B2C](https://azure.microsoft.com/en-us/services/active-directory-b2c/)
 
 #### Standards compliance
 
