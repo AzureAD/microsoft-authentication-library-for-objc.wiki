@@ -1,84 +1,84 @@
-## High level changes
+## Background
+The Azure Active Directory Authentication Library ([ADAL Objective-C](https://github.com/AzureAD/azure-activedirectory-library-for-objc)) was created to work with the Azure Active Directory accounts via the v1.0 endpoint. 
 
-Microsoft Azure Active Directory Authentication Library ([ADAL Objective-C](https://github.com/AzureAD/azure-activedirectory-library-for-objc)) was created to work with the Azure Active Directory v1.0 endpoint. 
+The Microsoft Authentication Library (MSAL) was built to work with all Microsoft identities - including Azure Active Directory accounts, personal Microsoft accounts, and Azure AD B2C accounts via the Microsoft identity platform (formally the Azure AD v2.0 endpoint). 
 
-The Microsoft Authentication Library (MSAL) is meant to work with the Microsoft Identity platform (also known as Azure Active Directory v2.0 endpoint).
-
-Microsoft Identity platform has a few key differences with Azure Active Directory v1.0 endpoint. 
+The Microsoft identity platform has a few key differences with Azure Active Directory v1.0. This article focuses on highlighting these differences as well as providing guidance for apps moving from ADAL to MSAL. 
 
 #### Who can sign in?
 
-* ADAL supports only work and school accounts
-* MSAL supports work and school accounts, as well as personal Microsoft accounts (MSA) such as hotmail.com, outlook.com, and msn.com for Microsoft identity platform endpoint. MSAL also supports Azure Active Directory B2C.
+* ADAL supports only work and school accounts, also known as Azure AD accounts. 
+* MSAL supports work and school accounts, personal Microsoft accounts (MSA) such as hotmail.com, outlook.com, and live.com, and Azure AD B2C accounts. 
 
 #### Standards compliance
 
-* The Microsoft Identity Platform endpoint is built in compliance with OAuth 2.0 and OIDC standards.
+* The Microsoft identity Platform endpoint is built in compliance with OAuth 2.0 and OpenId Connect standards.
 
 #### Incremental and dynamic consent
 
 * Azure Active Directory v1.0 endpoint requires all permissions to be declared in advance on the application registration. This means those permissions are **static**. 
-* The Microsoft Identity Platform endpoint supports requesting permissions dynamically. This means app can ask for a bare minimum of permissions upfront and requesting more over time when you add additional app functionalities. 
+* The Microsoft identity platform supports requesting permissions dynamically. This means app can ask for a permissions only as needed and requesting more as your app needs them. 
 
-#### You can read more about Azure Active Directory v1.0 and the Microsoft Identity Platform differences [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/azure-ad-endpoint-comparison)
+#### You can read more about Azure Active Directory v1.0 and the Microsoft identity platform differences [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/azure-ad-endpoint-comparison)
 
-## ADAL and MSAL programming model changes
+## ADAL and MSAL changes
 
-The public API of MSAL SDKs reflects a few key differences between Azure Active Directory endpoints. 
+The public API of MSAL SDKs reflects a few key differences between Azure AD v1.0 and the Microsoft identity platform. 
 
 #### ADAuthenticationContext vs MSALPublicClientApplication
 
-ADAuthenticationContext is the first object to create for all ADAL scenarios. Developers should create new instances of ADAuthenticationContext per AAD cloud and a tenant (authority) combination. Same ADAuthenticationContext could be used to get tokens for multiple public client applications.
+ADAuthenticationContext is the first object apps create and represents an instantiation of ADAL. Apps would create new instances of ADAuthenticationContext per Azure AD cloud and a tenant (authority) combination. The same ADAuthenticationContext could be used to get tokens for multiple public client applications.
 
-In MSAL, the main object to interact with is MSALPublicClientApplication which is modeled after [OAuth 2.0 Public Client](https://tools.ietf.org/html/rfc6749#section-2.1). It means one instance of MSALPublicClientApplication can be used to interact with multiple AAD clouds and tenants without needing to create new instance for each authority. For most apps, however, one instance of MSALPublicClientApplication is sufficient.
+In MSAL, the main interaction is through MSALPublicClientApplication - modeled after [OAuth 2.0 Public Client](https://tools.ietf.org/html/rfc6749#section-2.1). One instance of MSALPublicClientApplication can be used to interact with multiple AAD clouds and tenants without needing to create new instance for each authority. For most apps, however, one instance of MSALPublicClientApplication is sufficient.
 
-#### Scopes versus Resources
+#### Scopes, not Resources
 
-In ADAL, to acquire tokens from Azure Active Directory v1.0 endpoint, developer has to provide a *resource* identifier. A resource can define a number of scopes or oAuth2Permissions that it understands, allowing client apps to request tokens from that resource for a certain set of scopes. 
+In ADAL, to acquire tokens from the Azure Active Directory v1.0 endpoint, an app had to provide a *resource* identifier, like `https://graph.microsoft.com`. A resource can define a number of scopes, or oAuth2Permissions in the app manifest, that it understands. This allowed client apps to request tokens from that resource for a certain set of scopes pre-defined on the app registration. 
 
-In MSAL, instead of a single resource identifier, developer needs to provide a set of scopes. 
+In MSAL, instead of a single resource identifier, apps provide a set of scopes per request. 
 
-A scope is generally represented by a resource identifier followed by a permission name (resource/permission, e.g. https://graph.windows.net/directory.write)
+A scope is represented by a resource identifier followed by a permission name (resource/permission, e.g. https://graph.microsoft.com/user.read)
 
-There're two ways to provide scopes in MSAL:
+There are two ways to provide scopes in MSAL:
 
 1. Provide an exact list of permissions that your apps needs:
-e.g. `@[@"https://graph.windows.net/directory.read", @"https://graph.windows.net/directory.write"]` 
+e.g. `@[@"https://graph.microsot.com/directory.read", @"https://graph.microsoft.com/directory.write"]` 
 
-In this case, app needs directory.read and directory.write permissions for a certain functionality. End user will be asked for a consent for those two permissions if user hasn't consented to them yet. Application might receive additional permissions that end user has already consented for the application. End user will only be prompted to consent for new permissions. 
+In this case, the app needs `directory.read` and `directory.write` permissions. The end user will be asked to consent for those two permissions if it had not been performed for this user app pair before. The application might also receive additional permissions that end user has already consented for the application. The end user will only be prompted to consent for new permissions or permissions which have not been granted. 
 
-2. Use `/.default` scope
+2. `/.default` scope
 
-This is a built-in scope for every application that refers to the static list of permissions configured on the application registration. Requesting this scope provides the same functionality as the v1.0 endpoint through resource parameter, and is therefore useful for migrating apps from ADAL to MSAL with minimum changes.
+This is a built-in scope for every application that refers to the static list of permissions configured on the application registration - behaving very similar to the behavior of `resource`. This can be useful when migrating to ensure a similar set of scopes and user experience is maintained. 
 
-In order to use `/.default` scope, append `/.default` string to your resource identifier (e.g. `https://graph.microsoft.com/.default`. Please note that if your resource ends with a slash (`/`), you should still append `/.default` string with a starting slash. This means that the resulting scope will have a double slash in it.
+In order to use `/.default`, append `/.default` to the resource identifier (e.g. `https://graph.microsoft.com/.default`. Please note that if your resource ends with a slash (`/`), you should still append `/.default` string with a starting slash. This means that the resulting scope will have a double slash in it.
 
 You can read more information about using the "/.default" scope [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#the-default-scope)
 
-#### Supporting different web view types/browsers
+#### Supporting different WebView types & Browsers
 
-ADAL Objective-C only supports UIWebView/WKWebView for iOS and WebView for macOS. MSAL for iOS supports more technologies for displaying web content when requesting an authorization code. 
+ADAL only supports UIWebView/WKWebView for iOS and WebView for macOS. MSAL for iOS supports more technologies for displaying web content when requesting an authorization code that can improve end user experience.
 
-By default, MSAL will use [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) on iOS 12+ devices, which is Apple's recommended web component for authentication, and provides SSO benefits through cookie sharing. 
+By default, MSAL will use [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) on iOS 12+ devices, which is Apple's recommended web component for authentication, and provides SSO benefits through cookie sharing between apps and web content. 
 
-However, depending on the desired end user experience and app requirements, developer may choose to use a different web component. See detailed documentation on supported web view types [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL).
+Depending on the desired end user experience and app requirements, an app may choose to use a different web component. For more info,  see [supported web view types](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL).
 
-When migrating from ADAL Objective-C to MSAL, WKWebView will provide the most similar end user experience with ADAL on iOS.
+When migrating from ADAL to MSAL, WKWebView will provide the most similar end user experience with ADAL on iOS, but it's encouraged to migrate to the default behavior if possible. 
 
-#### Account management APIs
+#### Account Management APIs
 
-As a result of ADAL acquireToken and acquireTokenSilent calls, developer receives ADUserInformation object containing a list of claims from the `id_token` that represents account being authenticated. Additionally, ADUserInformation also returns `userId` property that is generally based on `upn` claim. After initial interactive token acquisition, ADAL expects developer to provide `userId` in all silent calls. 
+As a result of ADAL acquireToken and acquireTokenSilent calls, developer receives ADUserInformation object containing a list of claims from the `id_token` that represents account being authenticated. Additionally, ADUserInformation returns `userId` based on `upn` claim. After initial interactive token acquisition, ADAL expects developer to provide `userId` in all silent calls. 
 
-ADAL did not provide an API to retrieve `known user identities` at a later point, and relied on developer saving and managing those accounts. 
+ADAL did not provide an API to retrieve `known user identities` at a later point - relying on the app to save and manage those accounts. 
 
 Similarly to ADAL, MSAL returns account information which holds a list of claim from the `id_token` in its result object (MSALResult). 
-However, MSAL also provides a set of APIs that allows listing all accounts known to MSAL at a later point without having to perform token acquisition. MSAL also provides a set of APIs to remove accounts, which effectively marks that account as not accessible to the app. After account removal, next token acquisition will fail and request user to perform interactive token acquisition. Account removal only applies to the client application that initiated it, and will not remove account from other apps running on the device, nor from system browser. 
+
+MSAL provides a set of APIs that allows listing all accounts known to MSAL without having to perform token acquisition. MSAL provides a set of APIs to remove accounts, which effectively marks that account as not accessible to the app. After account removal, next token acquisition will fail and request user to perform interactive token acquisition. Account removal only applies to the client application that initiated it, and will not remove account from other apps running on the device, nor from system browser. This is done to ensure the end user continues to get SSO on the device even after signing out of a single app. 
 
 Additionally, MSAL also returns account identifier that can be used to request a token silently at a later point. However, the account identifier is not displayable and is opaque to the app (`homeAccountId`). 
 
-#### Cache migration
+#### Cache Migration
 
-When migrating from ADAL Objective-C SDK, application would normally have ADAL's `userId` stored and it doesn't have `homeAccountId` that is required by MSAL. As a one time migration step, developer can query MSAL account by ADAL's userId using the following API:
+When migrating from ADAL, applications normally have ADAL's `userId` stored - which doesn't have `homeAccountId` required by MSAL. As a one time migration step, an app can query MSAL account by ADAL's userId using the following API:
 
 `- (nullable MSALAccount *)accountForUsername:(nonnull NSString *)username error:(NSError * _Nullable __autoreleasing * _Nullable)error;`
 
