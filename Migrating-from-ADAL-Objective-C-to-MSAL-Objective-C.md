@@ -30,7 +30,7 @@ The public API of MSAL SDKs reflects a few key differences between Azure Active 
 
 ADAuthenticationContext is the first object to create for all ADAL scenarios. Developers should create new instances of ADAuthenticationContext per AAD cloud and a tenant (authority) combination. Same ADAuthenticationContext could be used to get tokens for multiple public client applications.
 
-In MSAL, the main object to interact with is MSALPublicClientApplication, which is modeled after [OAuth 2.0 Public Client](https://tools.ietf.org/html/rfc6749#section-2.1). It means one instance of MSALPublicClientApplication can be used to interact with multiple AAD clouds and tenants without needing to create new instances. For most apps, however, one instance of MSALPublicClientApplication is sufficient.
+In MSAL, the main object to interact with is MSALPublicClientApplication which is modeled after [OAuth 2.0 Public Client](https://tools.ietf.org/html/rfc6749#section-2.1). It means one instance of MSALPublicClientApplication can be used to interact with multiple AAD clouds and tenants without needing to create new instance for each authority. For most apps, however, one instance of MSALPublicClientApplication is sufficient.
 
 #### Scopes versus Resources
 
@@ -49,17 +49,17 @@ In this case, app needs directory.read and directory.write permissions for a cer
 
 2. Use `/.default` scope
 
-This is a built-in scope for every application that refers to the static list of permissions configured on the application registration. Requesting this scope provides the same functionality as the v1.0 endpoint through resource parameter, and is therefore useful for migrating apps from ADAL to MSAL. 
+This is a built-in scope for every application that refers to the static list of permissions configured on the application registration. Requesting this scope provides the same functionality as the v1.0 endpoint through resource parameter, and is therefore useful for migrating apps from ADAL to MSAL with minimum changes.
 
 In order to use `/.default` scope, append `/.default` string to your resource identifier (e.g. `https://graph.microsoft.com/.default`. Please note that if your resource ends with a slash (`/`), you should still append `/.default` string with a starting slash. This means that the resulting scope will have a double slash in it.
 
-You can read more information about using this scope [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#the-default-scope)
+You can read more information about using the "/.default" scope [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#the-default-scope)
 
 #### Supporting different web view types/browsers
 
-ADAL Objective-C only supports UIWebView/WKWebView for iOS and WebView for macOS. MSAL for iOS supports more technologies in displaying web content when requesting an authorization code. 
+ADAL Objective-C only supports UIWebView/WKWebView for iOS and WebView for macOS. MSAL for iOS supports more technologies for displaying web content when requesting an authorization code. 
 
-By default, MSAL will use [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) on iOS 12+ devices, which is Apple recommended web component for authentication, and provides SSO benefits through cookie sharing. 
+By default, MSAL will use [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) on iOS 12+ devices, which is Apple's recommended web component for authentication, and provides SSO benefits through cookie sharing. 
 
 However, depending on the desired end user experience and app requirements, developer may choose to use a different web component. See detailed documentation on supported web view types [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL).
 
@@ -78,7 +78,7 @@ Additionally, MSAL also returns account identifier that can be used to request a
 
 #### Cache migration
 
-When migrating from ADAL Objective-C SDK, application would normally have ADAL's `userId` stored and it doesn't have `homeAccountId` that is required by MSAL. As a one time migration step, developer can query MSAL account by ADAL's userId through following API:
+When migrating from ADAL Objective-C SDK, application would normally have ADAL's `userId` stored and it doesn't have `homeAccountId` that is required by MSAL. As a one time migration step, developer can query MSAL account by ADAL's userId using the following API:
 
 `- (nullable MSALAccount *)accountForUsername:(nonnull NSString *)username error:(NSError * _Nullable __autoreleasing * _Nullable)error;`
 
@@ -93,10 +93,19 @@ You can read more about [cache state migration here](https://github.com/AzureAD/
 
 #### SSO with other SDKs
 
-MSAL Objective-C can have SSO through unified cache format with following SDKs:
+MSAL Objective-C can have SSO through unified cache with following SDKs:
 1. ADAL Objective-C 2.7.x+
 2. MSAL.NET for Xamarin 2.4.x+
 3. ADAL.NET for Xamarin 4.4.x+
+
+SSO is achieved through iOS keychain sharing and is only available between apps published by the same Apple Developer account.
+
+SSO through iOS keychain sharing is the only silent SSO type.
+
+MSAL Objective-C also supports 2 other types of SSO:
+
+1. SSO through web browser. MSAL supports ASWebAuthenticationSession, which provides SSO through cookies with other apps on the device and Safari browser. 
+2. SSO through Authentication broker. On iOS device, Microsoft Authenticator acts as the Authentication broker. It allows complying with certain conditional access policies (e.g. require compliant device), and provides SSO for registered devices. Latest MSAL SDKs starting with 0.3.0 support broker by default.
 
 #### AcquireToken interactively vs AcquireToken silent and AD_PROMPT_AUTO
 
@@ -121,7 +130,7 @@ MSAL provides support for brokered authentication with Microsoft Authenticator s
 Microsoft Authenticator enables support for conditional access scenarios.
 
 Please follow next steps to enable broker for your application:
-1. Register a broker compatible Redirect URI format for the application. Broker compatible Redirect URI format is `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. If you're migrating from ADAL and your application was already broker capable, there's nothing extra you need to do. Your previous Redirect URI is fully compatible with MSAL.
+1. Register a broker compatible Redirect URI format for the application. Broker compatible Redirect URI format is `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. If you're migrating from ADAL and your application was already broker capable, there's nothing extra you need to do. Your previous Redirect URI is fully compatible with MSAL, so you can skip to step 3.
 2. Add your application's redirect URI scheme to your info.plist file. For the default MSAL Redirect URI, it will be in the format of `msauth.<app.bundle.id>`. 
 
 ```
@@ -158,32 +167,36 @@ In ADAL Objective-C developer is required to create separate instances of ADAuth
 
 #### Intune MAM SDK
 
-If you're using [Intune MAM SDK](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) in your app, you'll need to update to the [TODO - add version](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) version of Intune MAM SDK in order to support MSAL.
+[Intune MAM SDK](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) doesn't yet support MSAL Objective-C. Once it does, you'll need to update to the [TODO - add version](https://docs.microsoft.com/en-us/intune/app-sdk-get-started) version of Intune MAM SDK in order to support MSAL.
 
 #### Co-existence with ADAL Objective-C in the same app 
 
 ADAL Objective-C starting with version 2.7.0 cannot coexist with MSAL in the same application.
-The main reason is the shared submodule common code. With Objective-C's lack of support for namespaces, if you try to have both ADAL and MSAL frameworks in your application, if there're two instances of same classes, with  no guarantee on which one will get picked in runtime. 
+The main reason is the shared submodule common code. With Objective-C's lack of support for namespaces, if you try to have both ADAL and MSAL frameworks in your application there'll be two instances of the same class with  no guarantee on which one will get picked in runtime. 
 
-If both SDKs are using same version of the conflicting class, your app will likely just get a warning, but still work. However, again, if it's a different version, your app might experience unexpected crashes that are difficult to catch. 
+If both SDKs are using same version of the conflicting class, your app will likely just get a warning, but still work. However, if it's a different version, your app might experience unexpected crashes that are difficult to catch. 
 
 Due to those reasons, we do not support running ADAL and MSAL in the same production application.
 
-However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10 - TODO create release](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that works with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version co-existing with ADAL long term, as it is planned to be deprecated and thus, not something we will officially support.
+However, if you're just testing and migrating your users from ADAL Objective-C to MSAL Objective-C, you can continue using [ADAL Objective-C 2.6.10 - TODO create release](https://github.com/AzureAD/azure-activedirectory-library-for-objc/releases/tag/2.6.10). Please note that it's the only version that works with MSAL in the same application. There'll be no new feature updates for this ADAL version, so it should be only used for migration and testing purposes. Your app shouldn't rely on this ADAL version co-existing with MSAL long term, as it's not something we will officially support outside of testing and migration.
 
 #### Practical migration steps
 
 ##### App Registration Migration
 
-No changes are required to your existing AAD application to switch to MSAL. 
+No changes are required to your existing AAD application to switch to MSAL and enable AAD accounts. 
 However, if your ADAL based application didn't support brokered authentication, you'll need to register a new Redirect URI for the application to switch to MSAL.
 
-The Redirect URI should be in the following format: `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. The Redirect URI needs to be specified in the [Azure Portal - TODO: add link to the new experience](https://portal.azure.com/#home)
+The Redirect URI should be in the following format: `msauth.<app.bundle.id>://auth`. Please replace `<app.bundle.id>` with your application's bundle ID. The Redirect URI needs to be specified in the [Azure Portal](https://aka.ms/MobileAppReg)
 
-Additionally, to support cert-based authentication a second Redirect URI needs to be registered in your application and the Azure portal in the following format `msauth://code/<broker-redirect-uri-in-url-encoded-form>`
+Additionally, to support cert-based authentication an additional Redirect URI needs to be registered in your application and the Azure portal in the following format `msauth://code/<broker-redirect-uri-in-url-encoded-form>`
 ex: msauth://code/msauth.com.microsoft.mybundleId%3A%2F%2Fauth
 
+We recommend all apps to register both Redirect URIs.
+
 If you wish to add support for incremental consent, you can check a list of the APIs and permissions that your app is configured to request access to in your app registration under "API permissions" tab.
+
+If you're migrating from ADAL and wish to support both AAD and MSA accounts, your existing application will need to be updated to support both audiences. It's currently not recommended to update your existing production app to support both AAD and MSA right away. Instead, create another clientID that supports both AAD and MSA for testing first, and only after you have verified that all scenarios work, proceed updating existing app. 
 
 ##### Add MSAL to your app either using Carthage, CocoaPods or Git submodule
 
