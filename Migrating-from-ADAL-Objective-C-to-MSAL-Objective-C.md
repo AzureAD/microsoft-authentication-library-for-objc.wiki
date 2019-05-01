@@ -28,7 +28,7 @@ The public API of MSAL SDKs reflects a few key differences between Azure Active 
 
 #### ADAuthenticationContext vs MSALPublicClientApplication
 
-ADAuthenticationContext is the first object to create in for all ADAL scenarios. Developers is to create new instances of ADAuthenticationContext per AAD cloud and a tenant (authority) combination. Same ADAuthenticationContext could be used to get tokens for multiple public client applications.
+ADAuthenticationContext is the first object to create for all ADAL scenarios. Developers should create new instances of ADAuthenticationContext per AAD cloud and a tenant (authority) combination. Same ADAuthenticationContext could be used to get tokens for multiple public client applications.
 
 In MSAL, the main object to interact with is MSALPublicClientApplication, which is modeled after [OAuth 2.0 Public Client](https://tools.ietf.org/html/rfc6749#section-2.1). It means one instance of MSALPublicClientApplication can be used to interact with multiple AAD clouds and tenants without needing to create new instances. For most apps, however, one instance of MSALPublicClientApplication is sufficient.
 
