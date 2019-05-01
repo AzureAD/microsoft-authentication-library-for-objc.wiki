@@ -1,14 +1,12 @@
 ## Summary
 
-MSAL for iOS supports multiple technologies in displaying web content for login screen.
+MSAL for iOS supports multiple choices in displaying web content.
 
-The list of the supported classes and views are [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc), [SFAuthenticationSession](https://developer.apple.com/documentation/safariservices/sfauthenticationsession?language=objc), [SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller?language=objc), and [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview?language=objc).
-
-By default, this library uses system browsers, but you can also select local web browser depending on your requirements (UX, SSO needs, security, etc.)
-
-## Web browsers in MSAL for iOS
-
-Interactive authentication refers to an authentication in which users are expected to take an action to obtain an access token. In this flow, web content needs to be shown to users, and there are multiple possible options; each with the pros and cons.
+The list of the supported classes and views are:
+- [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc)
+- [SFAuthenticationSession](https://developer.apple.com/documentation/safariservices/sfauthenticationsession?language=objc) 
+- [SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller?language=objc)
+- [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview?language=objc).
 
 ### System browsers
 
@@ -46,12 +44,34 @@ As a developer, you can choose to change the behavior to use local browser, or a
 
 ### Change default behavior
 
-Once MSALPublicClientApplication is created, set property webviewType.
-   > For example, if you want to use WKWebView
-   ```objc
-   publicClientApplication.webviewType = MSALWebviewTypeWKWebView;
-   ```
+Change settings in `MSALGlobalConfig.defaultWebviewType`:
+```obj-c
+MSALGlobalConfig.defaultWebviewType = MSALWebviewTypeWKWebView;
+```
 
+### Changing per interactive request
+
+Request can override the default behavior by setting webviewType in `MSALInteractiveTokenParameters` before calling `acquireTokenWithParameters:completionBlock:` method.
+
+Additionally, MSAL supports a custom WKWebView to be passed in by setting `MSALInteractiveTokenParameters`'s `customWebView` property.
+
+If custom webview is used, notifications are used to indicate the status of the web content being displayed, such as:
+```
+/*! Fired at the start of a resource load in the webview. The URL of the load, if available, will be in the @"url" key in the userInfo dictionary */
+extern NSString *MSALWebAuthDidStartLoadNotification;
+
+/*! Fired when a resource finishes loading in the webview. */
+extern NSString *MSALWebAuthDidFinishLoadNotification;
+
+/*! Fired when web authentication fails due to reasons originating from the network. Look at the @"error" key in the userInfo dictionary for more details.*/
+extern NSString *MSALWebAuthDidFailNotification;
+
+/*! Fired when authentication finishes */
+extern NSString *MSALWebAuthDidCompleteNotification;
+
+/*! Fired before ADAL invokes the broker app */
+extern NSString *MSALWebAuthWillSwitchToBrokerApp;
+```
 
 ### Options
 ```objc
