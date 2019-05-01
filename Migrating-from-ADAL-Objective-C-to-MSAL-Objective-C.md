@@ -244,9 +244,11 @@ You can create MSALPublicClientApplication using following code:
 
 ```
     NSError *error = nil;
+    MSALPublicClientApplicationConfig *configuration = [[MSALPublicClientApplicationConfig alloc] initWithClientId:@"<your-client-id-here>"];
+    
     MSALPublicClientApplication *application =
-    [[MSALPublicClientApplication alloc] initWithClientId:@"<your-client-id-here>"
-                                                    error:&error];
+    [[MSALPublicClientApplication alloc] initWithConfiguration:configuration
+                                                         error:&error];
 ```
 
 After that, call account management API to see if there're any accounts in cache:
@@ -265,9 +267,10 @@ NSArray<MSALAccount *> *accounts = [application allAccounts:&error];
 If account is found, call MSAL acquireTokenSilent API:
 
 ```
-[application acquireTokenSilentForScopes:@[@"resource/.default"]
-                                     account:account
-                             completionBlock:^(MSALResult *result, NSError *error)
+    MSALSilentTokenParameters *silentParameters = [[MSALSilentTokenParameters alloc] initWithScopes:@[@"<your-resource-here>/.default"] account:account];
+    
+    [application acquireTokenSilentWithParameters:silentParameters
+                                  completionBlock:^(MSALResult *result, NSError *error)
     {
         if (!error)
         {
