@@ -18,7 +18,9 @@ The following two MSAL errors are recommended to be handled on the client side:
 
 The complete list of all errors can be found in [MSALError enum](https://github.com/AzureAD/microsoft-authentication-library-for-objc/blob/dev/MSAL/src/public/MSALError.h#L128).
 
-**Note:** `MSALInternalError` enum exists only for the reference, you should not try to automatically handle these errors in runtime. If your app encounters any of the errors that fall under `MSALInternalError`, you may want to show a generic user facing message explaining what happened. For example, `MSALInternalErrorBrokerResponseNotReceived` means that user didn't complete authentication and manually returned to the app. In this example, your app should ask end user to try authentication again.
+**Note:** `MSALInternalError` enum exists only for the reference, you should not try to automatically handle these errors in runtime. If your app encounters any of the errors that fall under `MSALInternalError`, you may want to show a generic user facing message explaining what happened. 
+
+For example, `MSALInternalErrorBrokerResponseNotReceived` means that user didn't complete authentication and manually returned to the app. In this example, your app should ask end user to try authentication again.
 
 For any **system errors**, MSAL will return the original NSError from the system API. For example, if token acquisition fails due to no network connectivity, MSAL will return an error with `NSURLErrorDomain` domain and `NSURLErrorNotConnectedToInternet` code. 
 
