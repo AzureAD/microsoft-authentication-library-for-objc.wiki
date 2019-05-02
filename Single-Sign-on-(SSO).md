@@ -1,15 +1,22 @@
 MSAL supports Single Sign-on(SSO) between applications and browsers.
 
-(TODO) Add details on different types of SSO.
-- [SSO between multiple apps](#sso-between-multiple-apps)
-- [SSO between ADAL and MSAL based apps](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSO-between-ADAL-and-MSAL-based-apps)
-- [SSO between MSAL and Safari](#sso-between-msal-and-safari)
+- [Silent SSO between multiple apps](#silent-sso-between-multiple-apps)
+This type of SSO is supported between multiple apps distributed by the same Apple Developer. It provides silent SSO by reading refresh tokens written by other apps from the keychain and exchanging them for the access tokens silently.  
 
-## SSO between multiple apps
+- [Silent SSO between ADAL and MSAL based apps](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSO-between-ADAL-and-MSAL-based-apps)
+MSAL Objective-C supports migration and SSO with ADAL Objective-C based apps. This type of SSO is supported between apps distributed by the same Apple Developer. 
+
+- [SSO between MSAL and Safari](#sso-between-msal-and-safari)
+This type of SSO is achieved through [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) and allows utilizing user's existing sign in state from other apps and Safari browser. It's not limited to apps distributed by the same Apple Developer, but it requires some user interaction. 
+
+- [SSO through Authentication broker](#sso-through-broker)
+Microsoft provides applications for every mobile platform that enable SSO across applications from different vendors if mobile device is registered with AAD. These applications are called brokers. This type of SSO requires installation of the broker application on end user device. 
+
+## Silent SSO between multiple apps
 
 MSAL supports SSO sharing through iOS keychain access groups. 
 
-To enable SSO across applications you own you need to do the following:
+To enable SSO across your applications you need to do the following:
 
 1. Ensure all your applications user the same Client ID or Application ID.
 2. Ensure that all of your applications share the same signing certificate from Apple so that you can share keychains
@@ -78,9 +85,12 @@ When you do have entitlements set up correctly you should see a file in your pro
 Once you have the keychain entitlement enabled in each of your applications, and you are ready to use SSO, tell the MSAL about your keychain by configuring MSALPublicClientApplication with your keychain access group:
 
 ```
-__auto_type app = [[MSALPublicClientApplication alloc] initWithClientId:clientId
-                                                          keychainGroup:@"com.contoso.msalcredentials"
-                                                                  error:&error];
+
+NSError *error = nil;
+MSALPublicClientApplicationConfig *configuration = [[MSALPublicClientApplicationConfig alloc] initWithClientId:@"<my-client-id>"];
+configuration.cacheConfig.keychainSharingGroup = @"my.keychain.group";
+    
+MSALPublicClientApplication *application = [[MSALPublicClientApplication alloc] initWithConfiguration:configuration error:&error];
 ```
 
 > [!WARNING]
