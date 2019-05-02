@@ -159,7 +159,7 @@ Please follow next steps to enable broker for your application:
 }
 ```
 
-More information about AAD authentication brokers and MSAL can be found [here](TODO, add link)
+More information about AAD authentication brokers and MSAL can be found [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Microsoft-Authentication-brokers-and-Conditional-Access)
 
 #### B2B (Business to business)
 
