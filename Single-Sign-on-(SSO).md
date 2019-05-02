@@ -2,7 +2,7 @@ MSAL supports Single Sign-on(SSO) between applications and browsers.
 
 (TODO) Add details on different types of SSO.
 - [SSO between multiple apps](#sso-between-multiple-apps)
-- [SSO between ADAL and MSAL based apps](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/ADAL-and-MSAL-cache-co-existence)
+- [SSO between ADAL and MSAL based apps](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSO-between-ADAL-and-MSAL-based-apps)
 - [SSO between MSAL and Safari](#sso-between-msal-and-safari)
 
 ## SSO between multiple apps
@@ -93,7 +93,7 @@ That's it! The Microsoft Identity SDK will now share credentials across all your
 ## SSO between ADAL and MSAL based apps
 
 There're some additional steps you might need to take to achieve cross-app SSO between ADAL and MSAL based apps.
-Those are described in a separate [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/ADAL-and-MSAL-cache-co-existence)
+Those are described in a separate [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSO-between-ADAL-and-MSAL-based-apps)
 
 ## SSO-between-MSAL-and-Safari
 
