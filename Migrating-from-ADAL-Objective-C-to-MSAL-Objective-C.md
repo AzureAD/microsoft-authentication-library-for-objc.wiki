@@ -60,7 +60,7 @@ ADAL only supports UIWebView/WKWebView for iOS and WebView for macOS. MSAL for i
 
 By default, MSAL will use [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) on iOS 12+ devices, which is Apple's recommended web component for authentication, and provides SSO benefits through cookie sharing between apps and web content. 
 
-Depending on the desired end user experience and app requirements, an app may choose to use a different web component. For more info,  see [supported web view types](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL).
+Depending on the desired end user experience and app requirements, an app may choose to use a different web component. For more info,  see [supported web view types](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Customizing-Browsers-and-WebViews).
 
 When migrating from ADAL to MSAL, WKWebView will provide the most similar end user experience with ADAL on iOS, but it's encouraged to migrate to the default behavior if possible. 
 
