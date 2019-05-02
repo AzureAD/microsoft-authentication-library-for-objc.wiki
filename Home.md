@@ -10,7 +10,7 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 ### Getting started with MSAL SDK
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 - [Register your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-register-an-app)
-- Getting Started(coming soon) 
+- [Getting Started](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-ios) 
 - [MSAL Code Sample](https://docs.microsoft.com/en-us/azure/active-directory/develop/tutorial-v2-ios)
 - [Single Sign-on (SSO)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Single-Sign-on-(SSO))
 - [Error Handling](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Error-Handling)
