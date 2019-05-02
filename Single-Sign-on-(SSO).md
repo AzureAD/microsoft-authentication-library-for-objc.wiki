@@ -111,4 +111,4 @@ Those are described in a separate [Wiki](https://github.com/AzureAD/microsoft-au
 
 ## SSO-between-MSAL-and-Safari
 
-Using a default webView type, MSAL based applications and Safari will have SSO. To see more about web views MSAL supports, please visit [wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Web-Views-for-MSAL)
+Using a default webView type, MSAL based applications and Safari will have SSO. To see more about web views MSAL supports, please visit [wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Customizing-Browsers-and-WebViews)
