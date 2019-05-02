@@ -1,15 +1,19 @@
 MSAL supports Single Sign-on(SSO) between applications and browsers.
 
 - [Silent SSO between multiple apps](#silent-sso-between-multiple-apps)
+
 This type of SSO is supported between multiple apps distributed by the same Apple Developer. It provides silent SSO by reading refresh tokens written by other apps from the keychain and exchanging them for the access tokens silently.  
 
 - [Silent SSO between ADAL and MSAL based apps](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSO-between-ADAL-and-MSAL-based-apps)
+
 MSAL Objective-C supports migration and SSO with ADAL Objective-C based apps. This type of SSO is supported between apps distributed by the same Apple Developer. 
 
 - [SSO between MSAL and Safari](#sso-between-msal-and-safari)
+
 This type of SSO is achieved through [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) and allows utilizing user's existing sign in state from other apps and Safari browser. It's not limited to apps distributed by the same Apple Developer, but it requires some user interaction. 
 
 - [SSO through Authentication broker](#sso-through-broker)
+
 Microsoft provides applications for every mobile platform that enable SSO across applications from different vendors if mobile device is registered with AAD. These applications are called brokers. This type of SSO requires installation of the broker application on end user device. 
 
 ## Silent SSO between multiple apps
