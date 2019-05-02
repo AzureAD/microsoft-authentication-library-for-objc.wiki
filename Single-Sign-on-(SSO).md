@@ -109,6 +109,42 @@ That's it! The Microsoft Identity SDK will now share credentials across all your
 There're some additional steps you might need to take to achieve cross-app SSO between ADAL and MSAL based apps.
 Those are described in a separate [Wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSO-between-ADAL-and-MSAL-based-apps)
 
-## SSO-between-MSAL-and-Safari
+## SSO between MSAL and Safari
 
 Using a default webView type, MSAL based applications and Safari will have SSO. To see more about web views MSAL supports, please visit [wiki](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Customizing-Browsers-and-WebViews)
+
+## SSO through Authentication broker
+
+MSAL provides support for brokered authentication with Microsoft Authenticator starting with version 0.3.0. 
+In addition to providing SSO for AAD registered devices, Microsoft Authenticator also helps your application to comply with conditional access policies.
+
+Please follow these steps to enable SSO through Authentication broker for your app:
+
+1. Register a broker compatible Redirect URI format for the application. Broker compatible Redirect URI format is msauth.<app.bundle.id>://auth. Please replace <app.bundle.id> with your application's bundle ID. 
+
+```
+<key>CFBundleURLSchemes</key>
+<array>
+    <string>msauth.<app.bundle.id></string>
+</array>
+```
+
+2. Add following schemes to your app's Info.plist under LSApplicationQueriesSchemes:
+
+```
+<key>LSApplicationQueriesSchemes</key>
+<array>
+     <string>msauth</string>
+     <string>msauthv2</string>
+</array>
+```
+
+3. Add the following to your AppDelegate.m file to handle callbacks:
+
+```
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<NSString *,id> *)options`
+{
+    return [MSALPublicClientApplication handleMSALResponse:url sourceApplication:options[UIApplicationOpenURLOptionsSourceApplicationKey]];
+}
+```
+More information about AAD authentication brokers and MSAL can be found [here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Microsoft-Authentication-brokers-and-Conditional-Access)
