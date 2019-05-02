@@ -200,7 +200,7 @@ If you're migrating from ADAL and wish to support both AAD and MSA accounts, you
 
 ##### Add MSAL to your app either using Carthage, CocoaPods or Git submodule
 
-You can add MSAL SDK to your app using your preferred package management tool. See [detailed instructions here](https://github.com/AzureAD/microsoft-authentication-library-for-objc#installation). 
+You can add MSAL SDK to your app using your preferred package management tool. See [detailed instructions here](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Installation). 
 
 ##### Update your app's Info.plist file
 
