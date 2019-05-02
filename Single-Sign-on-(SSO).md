@@ -12,7 +12,7 @@ MSAL Objective-C supports migration and SSO with ADAL Objective-C based apps. Th
 
 This type of SSO is achieved through [ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession?language=objc) and allows utilizing user's existing sign in state from other apps and Safari browser. It's not limited to apps distributed by the same Apple Developer, but it requires some user interaction. 
 
-- [SSO through Authentication broker](#sso-through-broker)
+- [SSO through Authentication broker](#sso-through-authentication-broker)
 
 Microsoft provides applications for every mobile platform that enable SSO across applications from different vendors if mobile device is registered with AAD. These applications are called brokers. This type of SSO requires installation of the broker application on end user device. 
 
