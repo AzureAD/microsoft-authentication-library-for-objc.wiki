@@ -10,17 +10,21 @@ This doc will be evolving over time. If there's an error you'd like to know more
 
 During a token acquisition, silent or interactive, apps may encounter errors generated from various parts of the sign-in experience such as errors regarding consents, conditional access (MFA, Device Management, Location-based restrictions), token issuance and redemption, and user properties. 
 
-The following two errors are recommended to be handled on the client side:
+For all such errors MSAL returns errors with **MSALErrorDomain**.
+
+The following two MSAL errors are recommended to be handled on the client side:
 - **MSALErrorInteractionRequired**: The user must perform an interactive request. This can be caused by a many different reasons including expired auth session or additional auth requirements.
 - **MSALErrorServerDeclinedScopes**: Some or all scopes were declined. Developer should decide whether to continue on with the granted scopes only or stop the sign-in process.
 
 The complete list of all errors can be found in [MSALError enum](https://github.com/AzureAD/microsoft-authentication-library-for-objc/blob/dev/MSAL/src/public/MSALError.h#L128).
 
-**Note:** `MSALInternalError` enum exists only for the reference, you should not try to handle these errors in runtime.
+**Note:** `MSALInternalError` enum exists only for the reference, you should not try to automatically handle these errors in runtime. If your app encounters any of the errors that fall under `MSALInternalError`, you may want to show a generic user facing message explaining what happened. For example, `MSALInternalErrorBrokerResponseNotReceived` means that user didn't complete authentication and manually returned to the app. In this example, your app should ask end user to try authentication again.
+
+For any **system errors**, MSAL will return the original NSError from the system API. For example, if token acquisition fails due to no network connectivity, MSAL will return an error with `NSURLErrorDomain` domain and `NSURLErrorNotConnectedToInternet` code. 
 
 ### Handling Errors
 
-In order to handle the errors above, the following sample code demonstrates the best practice in handling these conditions:
+In order to handle the errors above, the following sample code demonstrates the best practice in handling some of the possible conditions:
 ```Obj-c
     MSALInteractiveTokenParameters *interactiveParameters = ...;
     MSALSilentTokenParameters *silentParameters = ...;
@@ -97,6 +101,7 @@ In order to handle the errors above, the following sample code demonstrates the 
                 {
                     // Log the error, then inspect the MSALInternalErrorCodeKey
                     // in the userInfo dictionary.
+                    // Display generic error message to the end user
                     // More detailed information about the specific error
                     // under MSALInternalErrorCodeKey can be found in MSALInternalError enum.
                     NSLog(@"Failed with error %@", error);
