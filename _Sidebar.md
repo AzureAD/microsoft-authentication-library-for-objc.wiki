@@ -1,4 +1,4 @@
-### Getting started with MSAL iOS
+### Getting started with MSAL SDK
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 - [Register your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-register-an-app)
 - Getting Started(coming soon) 
