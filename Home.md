@@ -34,27 +34,8 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 - Auth brokers, Conditional Access, and Certificate-Based Auth (coming soon)
 - Best Practices (coming soon)
 
-### Getting Help, Common Issues, and FAQ
-- General Auth Help (coming soon)
-- MSAL questions, bugs and issues (coming soon)
-- [Redirect URIs](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-Uris-in-MSAL)
-- [Token Cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Token-cache-and-cross-app-SSO-in-MSAL)
-- [Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
-- [Keychain cache](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
-- [SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
-
 ### Migrating
 - [ADAL to MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Migrating-from-ADAL-Objective-C-to-MSAL-Objective-C)
-
-### News
-- [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
-- Roadmap (coming soon)
-
-### Other Resources 
-- Reference Documentation (coming soon)
-- Other Code Samples (coming soon)
-- Microsoft identity platform developer guide (coming soon)
-- Other Auth libraries (coming soon)
 
 ## Common Problems
 
