@@ -17,7 +17,7 @@
 
 ### Advanced Topics
 - Architecting your Mobile app (coming soon)
-- [Customizing Browsers and WebViews](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Supported-web-content-technologies-in-MSAL)
+- [Customizing Browsers and WebViews](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Customizing-Browsers-and-WebViews)
 - [Logging](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Logging)
 - [Sovereign clouds](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users)#sovereign-clouds)
 - [B2C](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-sovereign,-guest-users)#b2c)
