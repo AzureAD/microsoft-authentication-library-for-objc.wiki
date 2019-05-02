@@ -43,6 +43,6 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 
 [Failed to set item into keychain (-34018 error)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
 
-[Cache not persisted. User needs to sign in every time.](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-on-iOS)
+[Cache not persisted. User needs to sign in every time.](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
 
 [MSAL keeps returning SSL errors in iOS 9 and later](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/MSAL-keeps-returning-SSL-errors-in-iOS-9-and-later)
