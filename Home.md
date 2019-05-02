@@ -7,7 +7,7 @@ The wiki is intended to document common patterns, error handling & debugging bes
 
 This wiki will be evolving over time. If you have a question about MSAL SDK, found an error in the documentation or need a recommendation on, please create a [Github issue](https://github.com/AzureAD/microsoft-authentication-library-for-objc/issues) with the details!
 
-### Getting started with MSAL iOS
+### Getting started with MSAL SDK
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 - [Register your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-register-an-app)
 - Getting Started(coming soon) 
