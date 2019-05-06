@@ -27,15 +27,18 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 - [B2C](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-AD-FS,-sovereign,-guest-users)#b2c)
 - Auth Telemetry (coming soon)
 
+## Getting Help, Common Issues, and FAQ
+
+[Redirect URIs](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-Uris-in-MSAL)
+
+[Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
+
+[SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
+
+[Keychain issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
+
 ### Migrating
 - [ADAL to MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Migrating-from-ADAL-Objective-C-to-MSAL-Objective-C)
 
-## Getting Help, Common Issues, and FAQ
-
-[SSL issues (-1200 and other NSURLErrorDomain errors)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
-
-[Failed to set item into keychain (-34018 error)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
-
-[Cache not persisted. User needs to sign in every time.](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
-
-[MSAL keeps returning SSL errors in iOS 9 and later](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/MSAL-keeps-returning-SSL-errors-in-iOS-9-and-later)
+### News
+- [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
