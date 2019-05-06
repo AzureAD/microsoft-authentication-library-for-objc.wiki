@@ -31,10 +31,6 @@ e.g.
 If you don't want to use any keychain access group and share SSO state between multiple apps, you can disable keychain sharing by passing the application bundle ID as your keychainGroup. 
 
 ```
-    MSALPublicClientApplicationConfig *b2cApplicationConfig = [[MSALPublicClientApplicationConfig alloc]
-                                                                   initWithClientId:@"your-client-id"
-                                                                   redirectUri:@"your-redirect-uri"
-                                                                   authority:authority];
     config.cacheConfig.keychainSharingGroup = [[NSBundle mainBundle] bundleIdentifier];
 ```
 
