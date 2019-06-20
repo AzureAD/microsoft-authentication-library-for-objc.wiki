@@ -1,7 +1,7 @@
 Some apps might need to work with multiple cloud instances at the same time depending on the account.
 In that case, instance aware flow might be useful.
 
-Instance aware flow allows to perform sovereign cloud discovery in MSAL.
+Instance aware flow allows to perform sovereign cloud discovery in MSAL. This feature is supported end to end only for Microsoft internal services. 
 
 If developer wants to support discovery of accounts from sovereign cloud, e.g. German cloud Blackforest, Chinese cloud Mooncake, etc., two things need to be done:
 
