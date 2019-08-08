@@ -20,9 +20,9 @@ In the application, have multiple redirect URIs registered
 - msauth.com.contoso.mytestapp2://auth
 - msauth.com.contoso.mytestapp3://auth
 
-App1 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp1://auth
-App2 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp2://auth
-App3 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp3://auth
+* App1 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp1://auth
+* App2 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp2://auth
+* App3 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp3://auth
 
 ### Migrating from ADAL to MSAL
 
