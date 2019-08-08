@@ -1,5 +1,5 @@
-MSAL requires application to have its Redirect URI in a specific format.
-MSAL also provides a default Redirect URI, if you don't specify, in the format of **msauth.[Your_Bundle_Id]://auth**. 
+MSAL requires application to have its Redirect URI registered and used in a specific format.
+MSAL also uses a default Redirect URI, if you don't specify, in the format of **msauth.[Your_Bundle_Id]://auth**. 
 
 The default Redirect URI format will work for most of the applications and satisfy most scenarios, including brokered authentication and system web view. Therefore, it is recommended to use the default format whenever possible.
 
@@ -11,13 +11,18 @@ However, depending on your app needs you might need to change it for more advanc
 
 In order for the Microsoft Identity platform to know that it's allowed to share tokens across your applications, each of your applications will need to have the same Client ID or Application ID. This is the unique identifier that was provided for your first registered application in the portal.
 
-However, the Redirect URIs need to be different for each of your iOS apps. This will allow Microsoft Identity service to uniquely identify different apps with shared Application ID. Each application can have multiple Redirect URIs registered in the onboarding portal. Each app in your suite will have a different redirect URI. An example of how this looks is below:
+However, the Redirect URIs need to be different for each of your iOS apps. This will allow Microsoft Identity service to uniquely identify different apps with shared Application ID. Each application can have multiple Redirect URIs registered in the onboarding portal. Each app in your suite will have a different redirect URI. 
 
-App1 Redirect URI: msauth.com.contoso.mytestapp1://auth
+An example of how this looks is below:
+Application registered with a clientID: _ClientID_
+In the application, have multiple redirect URIs registered
+- msauth.com.contoso.mytestapp1://auth
+- msauth.com.contoso.mytestapp2://auth
+- msauth.com.contoso.mytestapp3://auth
 
-App2 Redirect URI: msauth.com.contoso.mytestapp2://auth
-
-App3 Redirect URI: msauth.com.contoso.mytestapp3://auth
+App1 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp1://auth
+App2 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp2://auth
+App3 uses _ClientID_with redirect URI msauth.com.contoso.mytestapp3://auth
 
 ### Migrating from ADAL to MSAL
 
@@ -35,9 +40,9 @@ If you're migrating from ADAL, your Redirect URI will likely be in the following
 
 MSAL will verify if Redirect URI is registered correctly and return an error if it's not. 
 
-#### If the `<scheme>` is `https`, it doesn't need to be registered in Info.plist. However, there're additional configuration steps involved to support https schemes.
+#### If the `<scheme>` is `https`, it doesn't need to be registered in Info.plist. However, there're additional configuration steps involved to support https schemes. For this information, please visit [Universal Links for Developers](https://developer.apple.com/ios/universal-links/) from Apple.
 
-## Setting custom Redirect URI
+## Using custom Redirect URI
 
 Set redirectUri parameter for MSALPublicClientApplicationConfig and use it for MSALPublicClientApplication initialization. If the Redirect URI is invalid, initializer will return nil and fill in the error with additional information. 
 
