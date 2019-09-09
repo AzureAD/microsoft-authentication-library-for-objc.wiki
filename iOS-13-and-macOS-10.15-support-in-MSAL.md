@@ -1,4 +1,4 @@
-If your app requires conditional access or certificate authentication support, you must set up your AuthenticationContext and redirectURI to be able to talk to the Azure Authenticator app.
+If your app requires conditional access or certificate authentication support, you must set up your MSAL to be able to talk to the Azure Authenticator app.
 
 MSAL is then responsible for handling requests and responses between your application and the Azure Authenticator app.
 
