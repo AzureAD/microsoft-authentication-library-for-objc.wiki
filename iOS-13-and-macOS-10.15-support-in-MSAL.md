@@ -14,8 +14,10 @@ In order to mitigate these changes, we released a new MSAL version with iOS 13 s
 - [MSAL 0.7.0](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases/tag/0.7.0)
 
 ### Your app is impacted if:
-1. Your app is leveraging iOS broker, AND you're building with Xcode 11. In that case you need to use latest ADAL releases to be able to complete authentication successfully, OR
+1. Your app is leveraging iOS broker, AND you're building with Xcode 11, OR
 2. You're using ASWebAuthenticationSession, AND you're building with Xcode 11.
+
+In those cases you need to use latest MSAL releases to be able to complete authentication successfully.
 
 ### Your app is NOT impacted if:
 1. Your app is not using iOS broker, OR
