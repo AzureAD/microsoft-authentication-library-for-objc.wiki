@@ -10,7 +10,7 @@ This is a breaking change for MSAL, because it relied on the `UIApplicationOpenU
 
 Additionally, on iOS 13 developer is required to provide a presentation controller when using ASWebAuthenticationSession.
 
-In order to mitigate these changes, we released new MSAL version with iOS 13 support:
+In order to mitigate these changes, we released a new MSAL version with iOS 13 support:
 - [MSAL 0.7.0](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases/tag/0.7.0)
 
 ### Your app is impacted if:
