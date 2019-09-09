@@ -33,6 +33,7 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 - [Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
 - [SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
 - [Keychain issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
+- [iOS 13 and macOS 10.15 support](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/iOS-13-and-macOS-10.15-support-in-MSAL)
 
 ### Migrating
 - [ADAL to MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Migrating-from-ADAL-Objective-C-to-MSAL-Objective-C)
