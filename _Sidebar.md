@@ -2,7 +2,7 @@
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 - [Register your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-register-an-app)
 - [Getting Started](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-ios)
-- [MSAL Code Sample](https://docs.microsoft.com/en-us/azure/active-directory/develop/tutorial-v2-ios)
+- [MSAL Code Sample](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-ios#step-2-download-the-sample-project)
 - [Single Sign-on (SSO)](https://docs.microsoft.com/en-us/azure/active-directory/develop/single-sign-on-macos-ios)
 - [Error Handling](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-handling-exceptions#msal-for-ios-and-macos-errors)
 
