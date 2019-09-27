@@ -24,6 +24,7 @@
 - [Requesting individual claims](https://docs.microsoft.com/en-us/azure/active-directory/develop/request-custom-claims)
 - [Keychain cache](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-v2-keychain-objc)
 - [SSL issues](https://docs.microsoft.com/en-us/azure/active-directory/develop/ssl-issues)
+- [iOS 13 and macOS 10.15 support](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/iOS-13-and-macOS-10.15-support-in-MSAL)
 
 ### Migrating
 - [ADAL to MSAL](https://docs.microsoft.com/en-us/azure/active-directory/develop/migrate-objc-adal-msal)
