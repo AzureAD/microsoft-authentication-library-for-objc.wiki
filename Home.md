@@ -17,7 +17,7 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 
 ### Configure, Build, Test, Deploy
 - [Installation](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Installation)
-- [Configuring your app](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Configuring-your-app)
+- [Configuring your app](https://github.com/AzureAD/microsoft-authentication-library-for-objc/tree/master#configuring-msal)
 - [Targeting different identity types](https://docs.microsoft.com/en-us/azure/active-directory/develop/config-authority)
 
 ### Advanced Topics
