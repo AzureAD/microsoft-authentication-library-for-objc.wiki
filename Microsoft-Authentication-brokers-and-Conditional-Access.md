@@ -1,1 +1,0 @@
-This wiki is currently under development
