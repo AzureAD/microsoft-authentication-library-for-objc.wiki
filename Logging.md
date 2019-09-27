@@ -1,1 +1,1 @@
-This article has been moved to [docs.microsoft.com](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-logging#logging-in-msal-for-ios-and-macos)
+This article was migrated to [docs.microsoft.com](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-logging#logging-in-msal-for-ios-and-macos)
