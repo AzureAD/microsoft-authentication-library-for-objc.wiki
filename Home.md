@@ -11,32 +11,31 @@ This wiki will be evolving over time. If you have a question about MSAL SDK, fou
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki)
 - [Register your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-register-an-app)
 - [Getting Started](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-ios) 
-- [MSAL Code Sample](https://docs.microsoft.com/en-us/azure/active-directory/develop/tutorial-v2-ios)
-- [Single Sign-on (SSO)](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Single-Sign-on-(SSO))
-- [Error Handling](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Error-Handling)
+- [MSAL Code Sample](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-v2-ios#step-2-download-the-sample-project)
+- [Single Sign-on (SSO)](https://docs.microsoft.com/en-us/azure/active-directory/develop/single-sign-on-macos-ios)
+- [Error Handling](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-handling-exceptions#msal-for-ios-and-macos-errors)
 
 ### Configure, Build, Test, Deploy
 - [Installation](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Installation)
 - [Configuring your app](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Configuring-your-app)
-- [Targeting different identity types](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-AD-FS,-sovereign,-guest-users))
+- [Targeting different identity types](https://docs.microsoft.com/en-us/azure/active-directory/develop/config-authority)
 
 ### Advanced Topics
-- [Customizing Browsers and WebViews](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Customizing-Browsers-and-WebViews)
-- [Logging](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Logging)
-- [Sovereign clouds](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-AD-FS,-sovereign,-guest-users)#sovereign-clouds)
-- [B2C](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Authority-configuration-(B2C,-AD-FS,-sovereign,-guest-users)#b2c)
-- Auth Telemetry (coming soon)
+- [Customizing Browsers and WebViews](https://docs.microsoft.com/en-us/azure/active-directory/develop/customize-webviews)
+- [Logging](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-logging#logging-in-msal-for-ios-and-macos)
+- [Sovereign clouds](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-national-cloud)
+- [B2C](https://docs.microsoft.com/en-us/azure/active-directory/develop/config-authority#b2c)
 
 ### Getting Help, Common Issues, and FAQ
 
-- [Redirect URIs](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Redirect-Uris-in-MSAL)
-- [Requesting individual claims](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Requesting-custom-claims)
-- [SSL issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/SSL-issues)
-- [Keychain issues](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Keychain-for-MSAL-on-iOS)
+- [Redirect URIs](https://docs.microsoft.com/en-us/azure/active-directory/develop/redirect-uris-ios)
+- [Requesting individual claims](https://docs.microsoft.com/en-us/azure/active-directory/develop/request-custom-claims)
+- [Keychain cache](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-v2-keychain-objc)
+- [SSL issues](https://docs.microsoft.com/en-us/azure/active-directory/develop/ssl-issues)
 - [iOS 13 and macOS 10.15 support](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/iOS-13-and-macOS-10.15-support-in-MSAL)
 
 ### Migrating
-- [ADAL to MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-objc/wiki/Migrating-from-ADAL-Objective-C-to-MSAL-Objective-C)
+- [ADAL to MSAL](https://docs.microsoft.com/en-us/azure/active-directory/develop/migrate-objc-adal-msal)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases)
