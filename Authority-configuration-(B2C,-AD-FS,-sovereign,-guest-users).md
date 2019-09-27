@@ -1,1 +1,1 @@
-This article has been moved to [docs.microsoft.com](https://docs.microsoft.com/en-us/azure/active-directory/develop/config-authority)
+This article was migrated to [docs.microsoft.com](https://docs.microsoft.com/en-us/azure/active-directory/develop/config-authority)
