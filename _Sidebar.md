@@ -13,7 +13,7 @@
 
 ### Advanced Topics
 - [Customizing Browsers and WebViews](https://docs.microsoft.com/en-us/azure/active-directory/develop/customize-webviews)
-- [Logging](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-logging#logging-in-msal-for-ios-and-macos)
+- [Logging](https://learn.microsoft.com/en-us/entra/msal/objc/logging-ios?tabs=objc)
 - [Sovereign clouds](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-national-cloud)
 - [B2C](https://docs.microsoft.com/en-us/azure/active-directory/develop/config-authority#b2c)
 - Auth Telemetry (coming soon)
